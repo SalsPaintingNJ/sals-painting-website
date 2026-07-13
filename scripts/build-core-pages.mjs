@@ -20,7 +20,7 @@ const S = {
   county: "Middlesex County",
   formspree: "https://formspree.io/f/xnnggyzp",
   ga: "G-WHCK03JK3N",
-  clarity: "wnhud5rtzk",
+  clarity: "xlkchlpu7e",
   mapEmbed:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3029.996521205878!2d-74.2174052!3d40.58583219999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24be16dffced7%3A0x615b5ab5933b0305!2sSal&#39;s%20Painting%20%26%20basic%20renovations!5e0!3m2!1sen!2sus!4v1778553489814!5m2!1sen!2sus",
   googleProfile: "https://share.google/WfeqOL0v1ni1DC3Mh",
@@ -74,7 +74,7 @@ writeFileSync(
   ${HOME_SCHEMA}
   <script async src="https://www.googletagmanager.com/gtag/js?id=${S.ga}"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${S.ga}');</script>
-  <script>window.addEventListener('load',function(){setTimeout(function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${S.clarity}");},4000);},{once:true});</script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${S.clarity}");</script>
 </head>
 <body class="home-landing">
   <a class="skip-nav" href="#main-content">Skip to main content</a>
