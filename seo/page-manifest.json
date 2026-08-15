@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-08-15T16:48:58.620Z",
+  "domain": "salspaintingrenovation.com",
+  "count": 49,
+  "pages": [
+    {
+      "file": "index.html",
+      "loc": "https://salspaintingrenovation.com/",
+      "priority": "1.0",
+      "changefreq": "weekly"
+    },
+    {
+      "file": "contact.html",
+      "loc": "https://salspaintingrenovation.com/contact.html",
+      "priority": "0.88",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "pricing.html",
+      "loc": "https://salspaintingrenovation.com/pricing.html",
+      "priority": "0.88",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "service-areas.html",
+      "loc": "https://salspaintingrenovation.com/service-areas.html",
+      "priority": "0.85",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "about.html",
+      "loc": "https://salspaintingrenovation.com/about.html",
+      "priority": "0.82",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "gallery.html",
+      "loc": "https://salspaintingrenovation.com/gallery.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "file": "how-we-work.html",
+      "loc": "https://salspaintingrenovation.com/how-we-work.html",
+      "priority": "0.75",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "service-guarantee.html",
+      "loc": "https://salspaintingrenovation.com/service-guarantee.html",
+      "priority": "0.75",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "color-consultation.html",
+      "loc": "https://salspaintingrenovation.com/color-consultation.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "faqs.html",
+      "loc": "https://salspaintingrenovation.com/faqs.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "privacy-policy.html",
+      "loc": "https://salspaintingrenovation.com/privacy-policy.html",
+      "priority": "0.30",
+      "changefreq": "yearly"
+    },
+    {
+      "file": "interior-painting.html",
+      "loc": "https://salspaintingrenovation.com/interior-painting.html",
+      "priority": "0.86",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "exterior-painting.html",
+      "loc": "https://salspaintingrenovation.com/exterior-painting.html",
+      "priority": "0.86",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "drywall-repair-prep.html",
+      "loc": "https://salspaintingrenovation.com/drywall-repair-prep.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "trim-doors-ceilings.html",
+      "loc": "https://salspaintingrenovation.com/trim-doors-ceilings.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "accent-walls.html",
+      "loc": "https://salspaintingrenovation.com/accent-walls.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "deck-fence-staining.html",
+      "loc": "https://salspaintingrenovation.com/deck-fence-staining.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "basic-renovations.html",
+      "loc": "https://salspaintingrenovation.com/basic-renovations.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "cabinet-painting.html",
+      "loc": "https://salspaintingrenovation.com/cabinet-painting.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "rental-property-painting.html",
+      "loc": "https://salspaintingrenovation.com/rental-property-painting.html",
+      "priority": "0.84",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "carteret-painter.html",
+      "loc": "https://salspaintingrenovation.com/carteret-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "perth-amboy-painter.html",
+      "loc": "https://salspaintingrenovation.com/perth-amboy-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "woodbridge-painter.html",
+      "loc": "https://salspaintingrenovation.com/woodbridge-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "rahway-painter.html",
+      "loc": "https://salspaintingrenovation.com/rahway-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "edison-painter.html",
+      "loc": "https://salspaintingrenovation.com/edison-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "linden-painter.html",
+      "loc": "https://salspaintingrenovation.com/linden-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "iselin-painter.html",
+      "loc": "https://salspaintingrenovation.com/iselin-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "sayreville-painter.html",
+      "loc": "https://salspaintingrenovation.com/sayreville-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "south-amboy-painter.html",
+      "loc": "https://salspaintingrenovation.com/south-amboy-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "avenel-painter.html",
+      "loc": "https://salspaintingrenovation.com/avenel-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "port-reading-painter.html",
+      "loc": "https://salspaintingrenovation.com/port-reading-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "sewaren-painter.html",
+      "loc": "https://salspaintingrenovation.com/sewaren-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "fords-painter.html",
+      "loc": "https://salspaintingrenovation.com/fords-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "keasbey-painter.html",
+      "loc": "https://salspaintingrenovation.com/keasbey-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "colonia-painter.html",
+      "loc": "https://salspaintingrenovation.com/colonia-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "clark-painter.html",
+      "loc": "https://salspaintingrenovation.com/clark-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "elizabeth-painter.html",
+      "loc": "https://salspaintingrenovation.com/elizabeth-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "metuchen-painter.html",
+      "loc": "https://salspaintingrenovation.com/metuchen-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "roselle-painter.html",
+      "loc": "https://salspaintingrenovation.com/roselle-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "cranford-painter.html",
+      "loc": "https://salspaintingrenovation.com/cranford-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "roselle-park-painter.html",
+      "loc": "https://salspaintingrenovation.com/roselle-park-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "union-painter.html",
+      "loc": "https://salspaintingrenovation.com/union-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "kenilworth-painter.html",
+      "loc": "https://salspaintingrenovation.com/kenilworth-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "south-plainfield-painter.html",
+      "loc": "https://salspaintingrenovation.com/south-plainfield-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "new-brunswick-painter.html",
+      "loc": "https://salspaintingrenovation.com/new-brunswick-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "highland-park-painter.html",
+      "loc": "https://salspaintingrenovation.com/highland-park-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "piscataway-painter.html",
+      "loc": "https://salspaintingrenovation.com/piscataway-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "old-bridge-painter.html",
+      "loc": "https://salspaintingrenovation.com/old-bridge-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    },
+    {
+      "file": "east-brunswick-painter.html",
+      "loc": "https://salspaintingrenovation.com/east-brunswick-painter.html",
+      "priority": "0.72",
+      "changefreq": "monthly"
+    }
+  ]
+}

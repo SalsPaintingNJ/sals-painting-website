@@ -166,6 +166,7 @@ def to_carousel(raw_reviews: list[dict]) -> list[dict]:
                 "name": name,
                 "meta": "Google review",
                 "date": relative_date(str(item.get("createTime") or "")),
+                "datePublished": str(item.get("createTime") or "")[:10],
                 "text": comment,
                 "stars": stars,
                 "avatarColor": AVATAR_COLORS[len(candidates) % len(AVATAR_COLORS)],

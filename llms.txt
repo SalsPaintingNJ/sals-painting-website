@@ -41,6 +41,9 @@
 - Color Guidance: https://salspaintingrenovation.com/color-consultation.html
 - FAQs: https://salspaintingrenovation.com/faqs.html
 - Contact: https://salspaintingrenovation.com/contact.html
+- Sitemap: https://salspaintingrenovation.com/sitemap.xml
+
+AI discovery files: [llms.txt](https://salspaintingrenovation.com/llms.txt) · [ai.txt](https://salspaintingrenovation.com/ai.txt)
 
 ## Service Area Town Pages
 - Carteret: https://salspaintingrenovation.com/carteret-painter.html

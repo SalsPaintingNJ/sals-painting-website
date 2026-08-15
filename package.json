@@ -2,9 +2,11 @@
   "name": "sals-painting-website",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-sals-site.mjs && node scripts/build-remaining-pages.mjs && node scripts/build-core-pages.mjs",
+    "build": "node scripts/build-sals-site.mjs && node scripts/build-remaining-pages.mjs && node scripts/build-core-pages.mjs && node scripts/build-sitemap.mjs",
+    "sitemap": "node scripts/build-sitemap.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "audit:schema": "node scripts/verify-schema.mjs",
+    "verify": "node scripts/verify-schema.mjs",
     "reviews:sync": "python scripts/sync-google-reviews.py",
     "postbuild": "npm run verify"
   }

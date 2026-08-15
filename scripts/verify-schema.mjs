@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
- * Validate JSON-LD @graph coverage on Sal's Painting HTML pages.
- * Adapted from Knight Group scripts/verify-schema-graph.py
+ * Validate JSON-LD @graph coverage, sitemap, and robots.txt on Sal's Painting pages.
+ * Adapted from Knight Group scripts/verify-schema-graph.py and validate-static-site.py
  */
-import { readFileSync, readdirSync, writeFileSync } from "fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { S } from "./page-build-lib.mjs";
+import { NONPUBLIC_PAGES, publicSitemapEntries } from "./site-urls.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPORT = join(ROOT, "seo", "schema-verification-report.json");
+const BASE = S.url.replace(/\/$/, "");
 
 const REQUIREMENTS = {
   "index.html": new Set([
@@ -23,14 +26,15 @@ const REQUIREMENTS = {
     "AggregateRating",
     "FAQPage",
     "ImageObject",
+    "ReserveAction",
   ]),
   "about.html": new Set(["Organization", "Person", "AboutPage", "BreadcrumbList", "WebPage"]),
   "contact.html": new Set(["Organization", "ContactPage", "ContactPoint", "BreadcrumbList", "FAQPage"]),
   "gallery.html": new Set(["Organization", "ImageGallery", "ImageObject", "ItemList", "BreadcrumbList"]),
   "pricing.html": new Set(["Organization", "OfferCatalog", "Offer", "BreadcrumbList", "WebPage"]),
-  "service-areas.html": new Set(["Organization", "ItemList", "Service", "BreadcrumbList", "FAQPage"]),
+  "service-areas.html": new Set(["Organization", "ItemList", "Service", "BreadcrumbList", "FAQPage", "CollectionPage"]),
   "service-guarantee.html": new Set(["Organization", "WebPage", "BreadcrumbList"]),
-  "how-we-work.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage"]),
+  "how-we-work.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage", "HowTo"]),
   "faqs.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage"]),
   "color-consultation.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage"]),
 };
@@ -44,6 +48,7 @@ const SERVICE_REQUIREMENTS = new Set([
   "BreadcrumbList",
   "FAQPage",
   "Offer",
+  "ImageObject",
 ]);
 
 const CITY_REQUIREMENTS = new Set([
@@ -54,9 +59,10 @@ const CITY_REQUIREMENTS = new Set([
   "Service",
   "BreadcrumbList",
   "FAQPage",
+  "ImageObject",
 ]);
 
-const SKIP = new Set(["404.html", "thank-you.html", "header.html", "footer.html", "privacy-policy.html"]);
+const SKIP = new Set([...NONPUBLIC_PAGES, "privacy-policy.html"]);
 
 const SERVICE_PAGES = new Set([
   "interior-painting.html",
@@ -92,7 +98,7 @@ function loadTypes(path) {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/gi)].map((m) => m[1]);
   if (!blocks.length) {
     issues.push("missing JSON-LD block");
-    return { types, issues };
+    return { types, issues, canonical: "" };
   }
   if (blocks.length > 1) issues.push(`multiple JSON-LD blocks (${blocks.length}) — prefer single @graph`);
 
@@ -108,7 +114,52 @@ function loadTypes(path) {
     const nodes = data["@graph"] || [data];
     for (const node of nodes) collectTypes(node, types);
   }
-  return { types, issues };
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/i) || [])[1] || "";
+  return { types, issues, canonical };
+}
+
+function verifyRobotsAndSitemap() {
+  const issues = [];
+  const robots = readFileSync(join(ROOT, "robots.txt"), "utf8");
+  if (!robots.includes(`Sitemap: ${BASE}/sitemap.xml`)) {
+    issues.push("robots.txt missing Sitemap line for this domain");
+  }
+  if (/Disallow:\s*\/\*\.html/i.test(robots)) {
+    issues.push("robots.txt must not Disallow *.html (GitHub Pages duplicate URLs)");
+  }
+  if (!existsSync(join(ROOT, "ai.txt"))) issues.push("missing ai.txt");
+  if (!existsSync(join(ROOT, "llms.txt"))) issues.push("missing llms.txt");
+
+  const xml = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+  if (!xml.includes("lastmod")) issues.push("sitemap.xml missing lastmod");
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  const expected = publicSitemapEntries();
+  const expectedLocs = new Set(expected.map((e) => e.loc));
+  const actualLocs = new Set(locs);
+
+  for (const entry of expected) {
+    if (!actualLocs.has(entry.loc)) issues.push(`sitemap missing ${entry.loc}`);
+    if (!existsSync(join(ROOT, entry.file))) issues.push(`sitemap file missing ${entry.file}`);
+  }
+  for (const loc of locs) {
+    if (!loc.startsWith(`${BASE}/`) && loc !== `${BASE}/` && loc !== BASE) {
+      issues.push(`sitemap domain mismatch ${loc}`);
+    }
+    if (!expectedLocs.has(loc)) issues.push(`sitemap unexpected URL ${loc}`);
+    if (/llms\.txt|ai\.txt|thank-you|header\.html|footer\.html|404\.html/i.test(loc)) {
+      issues.push(`sitemap should not include ${loc}`);
+    }
+  }
+
+  const publicHtml = readdirSync(ROOT).filter((f) => f.endsWith(".html") && !SKIP.has(f));
+  for (const file of publicHtml) {
+    const loc = file === "index.html" ? `${BASE}/` : `${BASE}/${file}`;
+    if (!NONPUBLIC_PAGES.has(file) && !actualLocs.has(loc)) {
+      issues.push(`indexable page not in sitemap: ${file}`);
+    }
+  }
+
+  return issues;
 }
 
 function main() {
@@ -123,8 +174,12 @@ function main() {
 
   for (const [rel, required] of targets) {
     const path = join(ROOT, rel);
-    const { types, issues } = loadTypes(path);
+    const { types, issues, canonical } = loadTypes(path);
     const missing = [...required].filter((t) => !types.has(t)).sort();
+    const expectedCanon = rel === "index.html" ? `${BASE}/` : `${BASE}/${rel}`;
+    if (canonical && canonical !== expectedCanon) {
+      issues.push(`canonical mismatch ${canonical} !== ${expectedCanon}`);
+    }
     const ok = !issues.length && !missing.length;
     if (!ok) {
       failures++;
@@ -141,6 +196,21 @@ function main() {
       issues: [...issues, ...(missing.length ? [`missing types: ${missing.join(", ")}`] : [])],
     });
   }
+
+  const crawlIssues = verifyRobotsAndSitemap();
+  if (crawlIssues.length) {
+    failures++;
+    console.log("FAIL sitemap/robots");
+    crawlIssues.forEach((i) => console.log(`  - ${i}`));
+  } else {
+    console.log("OK   sitemap/robots");
+  }
+  report.push({
+    page: "sitemap+robots",
+    status: crawlIssues.length ? "fail" : "ok",
+    types: [],
+    issues: crawlIssues,
+  });
 
   writeFileSync(REPORT, JSON.stringify({ pages: report, failed: failures }, null, 2));
   console.log(`\nReport: seo/schema-verification-report.json`);

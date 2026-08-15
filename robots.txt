@@ -1,5 +1,34 @@
 User-agent: *
 Allow: /
+Allow: /Images/
+Allow: /data/google-reviews.json
+
+# App / tooling — never index
+Disallow: /seo/
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /Images/_raw/
+Disallow: /Images/_backup
+Disallow: /Images/_backup-orig/
+
+# HTML includes served as public URLs on GitHub Pages
+Disallow: /header
+Disallow: /header.html
+Disallow: /footer
+Disallow: /footer.html
+
+# Thank-you and error pages
+Disallow: /thank-you
+Disallow: /thank-you.html
+Disallow: /404.html
+
+# Do not Disallow /*.html$ — GitHub Pages can serve the same page at /path and /path.html.
+# Canonical tags already point at the .html URL. Blocking .html caused
+# "Indexed, though blocked by robots.txt" on Knight Group and stopped Google
+# from consolidating duplicates.
 
 Sitemap: https://salspaintingrenovation.com/sitemap.xml
-LLMs: https://salspaintingrenovation.com/llms.txt
+
+# AI / agent discovery
+# https://salspaintingrenovation.com/llms.txt
+# https://salspaintingrenovation.com/ai.txt

@@ -37,19 +37,41 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ImageObject",
+      "@id": "https://salspaintingrenovation.com/#logo",
+      "url": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "contentUrl": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "name": "Sal's Painting & Basic Renovations logo",
+      "caption": "Sal's Painting & Basic Renovations"
+    },
+    {
       "@type": "Organization",
       "@id": "https://salspaintingrenovation.com/#organization",
       "name": "Sal's Painting & Basic Renovations",
+      "legalName": "Sal's Painting & Basic Renovations",
       "alternateName": "Sal's Painting",
       "url": "https://salspaintingrenovation.com/",
-      "logo": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "logo": {
+        "@id": "https://salspaintingrenovation.com/#logo"
+      },
       "image": "https://salspaintingrenovation.com/Images/SalsHeroImage.webp",
+      "email": "sal@salspaintingrenovation.com",
+      "telephone": "+1-727-644-7674",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "54 Charles St",
+        "addressLocality": "Carteret",
+        "addressRegion": "NJ",
+        "postalCode": "07008",
+        "addressCountry": "US"
+      },
       "founder": {
         "@id": "https://salspaintingrenovation.com/#founder"
       },
       "sameAs": [
         "https://www.facebook.com/SalsPaintingNJ",
-        "https://share.google/WfeqOL0v1ni1DC3Mh"
+        "https://share.google/WfeqOL0v1ni1DC3Mh",
+        "https://www.google.com/maps?cid=7015300580465378053"
       ]
     },
     {
@@ -80,15 +102,41 @@
       "url": "https://salspaintingrenovation.com/",
       "telephone": "+1-727-644-7674",
       "email": "sal@salspaintingrenovation.com",
-      "image": "https://salspaintingrenovation.com/Images/SalsHeroImage.webp",
-      "logo": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "image": [
+        "https://salspaintingrenovation.com/Images/SalsHeroImage.webp",
+        "https://salspaintingrenovation.com/Images/SalsLogo-512.webp"
+      ],
+      "logo": {
+        "@id": "https://salspaintingrenovation.com/#logo"
+      },
       "description": "Residential house painter in Carteret, NJ serving Middlesex County.",
       "priceRange": "$$",
+      "currenciesAccepted": "USD",
+      "foundingDate": "2015",
+      "slogan": "Residential painting in Carteret and Middlesex County, NJ",
+      "hasMap": "https://www.google.com/maps?cid=7015300580465378053",
+      "hasOfferCatalog": {
+        "@id": "https://salspaintingrenovation.com/pricing.html#offer-catalog"
+      },
       "parentOrganization": {
         "@id": "https://salspaintingrenovation.com/#organization"
       },
       "founder": {
         "@id": "https://salspaintingrenovation.com/#founder"
+      },
+      "knowsAbout": [
+        "Interior house painting",
+        "Exterior house painting",
+        "Drywall repair",
+        "Deck and fence staining",
+        "Cabinet painting",
+        "Rental property painting",
+        "Residential painting"
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Request a free painting estimate",
+        "target": "https://salspaintingrenovation.com/contact.html"
       },
       "address": {
         "@type": "PostalAddress",
@@ -251,7 +299,7 @@
           "telephone": "+1-727-644-7674",
           "contactType": "customer service",
           "email": "sal@salspaintingrenovation.com",
-          "areaServed": "US",
+          "areaServed": "US-NJ",
           "availableLanguage": [
             "English"
           ]
@@ -266,7 +314,8 @@
       },
       "sameAs": [
         "https://www.facebook.com/SalsPaintingNJ",
-        "https://share.google/WfeqOL0v1ni1DC3Mh"
+        "https://share.google/WfeqOL0v1ni1DC3Mh",
+        "https://www.google.com/maps?cid=7015300580465378053"
       ]
     },
     {
@@ -303,6 +352,14 @@
           "item": "https://salspaintingrenovation.com/union-painter.html"
         }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://salspaintingrenovation.com/union-painter.html#primary-image",
+      "url": "https://salspaintingrenovation.com/Images/cities/union.webp",
+      "contentUrl": "https://salspaintingrenovation.com/Images/cities/union.webp",
+      "name": "House painter in Union, NJ",
+      "description": "House painter in Union Township, NJ. Interior, exterior & drywall along Route 22. Free estimates from Carteret."
     },
     {
       "@type": "Service",
@@ -355,6 +412,9 @@
       "inLanguage": "en-US",
       "mainEntity": {
         "@id": "https://salspaintingrenovation.com/union-painter.html#service"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://salspaintingrenovation.com/union-painter.html#primary-image"
       }
     },
     {

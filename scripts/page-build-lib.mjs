@@ -19,6 +19,8 @@ export const S = {
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3029.996521205878!2d-74.2174052!3d40.58583219999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24be16dffced7%3A0x615b5ab5933b0305!2sSal&#39;s%20Painting%20%26%20basic%20renovations!5e0!3m2!1sen!2sus!4v1778553489814!5m2!1sen!2sus",
   googleProfile: "https://share.google/WfeqOL0v1ni1DC3Mh",
   facebook: "https://www.facebook.com/SalsPaintingNJ",
+  mapsCid: "7015300580465378053",
+  hasMap: "https://www.google.com/maps?cid=7015300580465378053",
 };
 
 /** Gallery paths — 824×824 project photos (gallery grid only; soft if enlarged) */

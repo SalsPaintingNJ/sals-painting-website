@@ -36,19 +36,41 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ImageObject",
+      "@id": "https://salspaintingrenovation.com/#logo",
+      "url": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "contentUrl": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "name": "Sal's Painting & Basic Renovations logo",
+      "caption": "Sal's Painting & Basic Renovations"
+    },
+    {
       "@type": "Organization",
       "@id": "https://salspaintingrenovation.com/#organization",
       "name": "Sal's Painting & Basic Renovations",
+      "legalName": "Sal's Painting & Basic Renovations",
       "alternateName": "Sal's Painting",
       "url": "https://salspaintingrenovation.com/",
-      "logo": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "logo": {
+        "@id": "https://salspaintingrenovation.com/#logo"
+      },
       "image": "https://salspaintingrenovation.com/Images/SalsHeroImage.webp",
+      "email": "sal@salspaintingrenovation.com",
+      "telephone": "+1-727-644-7674",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "54 Charles St",
+        "addressLocality": "Carteret",
+        "addressRegion": "NJ",
+        "postalCode": "07008",
+        "addressCountry": "US"
+      },
       "founder": {
         "@id": "https://salspaintingrenovation.com/#founder"
       },
       "sameAs": [
         "https://www.facebook.com/SalsPaintingNJ",
-        "https://share.google/WfeqOL0v1ni1DC3Mh"
+        "https://share.google/WfeqOL0v1ni1DC3Mh",
+        "https://www.google.com/maps?cid=7015300580465378053"
       ]
     },
     {
@@ -79,15 +101,41 @@
       "url": "https://salspaintingrenovation.com/",
       "telephone": "+1-727-644-7674",
       "email": "sal@salspaintingrenovation.com",
-      "image": "https://salspaintingrenovation.com/Images/SalsHeroImage.webp",
-      "logo": "https://salspaintingrenovation.com/Images/SalsLogo-512.webp",
+      "image": [
+        "https://salspaintingrenovation.com/Images/SalsHeroImage.webp",
+        "https://salspaintingrenovation.com/Images/SalsLogo-512.webp"
+      ],
+      "logo": {
+        "@id": "https://salspaintingrenovation.com/#logo"
+      },
       "description": "Residential house painter in Carteret, NJ serving Middlesex County.",
       "priceRange": "$$",
+      "currenciesAccepted": "USD",
+      "foundingDate": "2015",
+      "slogan": "Residential painting in Carteret and Middlesex County, NJ",
+      "hasMap": "https://www.google.com/maps?cid=7015300580465378053",
+      "hasOfferCatalog": {
+        "@id": "https://salspaintingrenovation.com/pricing.html#offer-catalog"
+      },
       "parentOrganization": {
         "@id": "https://salspaintingrenovation.com/#organization"
       },
       "founder": {
         "@id": "https://salspaintingrenovation.com/#founder"
+      },
+      "knowsAbout": [
+        "Interior house painting",
+        "Exterior house painting",
+        "Drywall repair",
+        "Deck and fence staining",
+        "Cabinet painting",
+        "Rental property painting",
+        "Residential painting"
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Request a free painting estimate",
+        "target": "https://salspaintingrenovation.com/contact.html"
       },
       "address": {
         "@type": "PostalAddress",
@@ -250,7 +298,7 @@
           "telephone": "+1-727-644-7674",
           "contactType": "customer service",
           "email": "sal@salspaintingrenovation.com",
-          "areaServed": "US",
+          "areaServed": "US-NJ",
           "availableLanguage": [
             "English"
           ]
@@ -265,7 +313,8 @@
       },
       "sameAs": [
         "https://www.facebook.com/SalsPaintingNJ",
-        "https://share.google/WfeqOL0v1ni1DC3Mh"
+        "https://share.google/WfeqOL0v1ni1DC3Mh",
+        "https://www.google.com/maps?cid=7015300580465378053"
       ],
       "review": [
         {
@@ -274,14 +323,14 @@
             "@type": "Person",
             "name": "Michael Martinko"
           },
-          "datePublished": "1 year ago",
           "reviewBody": "The owner at Sal's made this experience seamless. He answered my call on the 1st attempt. Asked all the right questions. Was easy to schedule a time with to do a free estimate. Came out and delivered the quote before other vendors even called me back. And had me on the schedule for the work the following Monday.\n\nThe high praises continued when work started. The team arrived on time, covered everything that could get dust / paint on it, and then did an A+ paint, spackle, and leveling job on some challenging walls and ceilings.\n\nWould call again for my next project no questions asked. Fair rates as well. 5 stars, thanks Sal's!!",
           "reviewRating": {
             "@type": "Rating",
             "ratingValue": "5",
             "bestRating": "5",
             "worstRating": "1"
-          }
+          },
+          "datePublished": "2024-11-20"
         },
         {
           "@type": "Review",
@@ -289,14 +338,14 @@
             "@type": "Person",
             "name": "Venus Vargas"
           },
-          "datePublished": "1 year ago",
           "reviewBody": "Timely, professional and reliable. Definitely would recommend and will be using this service again in the near future!",
           "reviewRating": {
             "@type": "Rating",
             "ratingValue": "5",
             "bestRating": "5",
             "worstRating": "1"
-          }
+          },
+          "datePublished": "2024-09-21"
         },
         {
           "@type": "Review",
@@ -304,14 +353,14 @@
             "@type": "Person",
             "name": "G Storm Sanks"
           },
-          "datePublished": "2 years ago",
           "reviewBody": "From the very first text to the end of the job, Sal and team was very professional and did a great job. Sal offered soft recommendation on paint colors, no hidden fees, work was completed on time. We hope to have him back soon. Please reach out to Sal for your future paining needs. A+++",
           "reviewRating": {
             "@type": "Rating",
             "ratingValue": "5",
             "bestRating": "5",
             "worstRating": "1"
-          }
+          },
+          "datePublished": "2023-10-22"
         },
         {
           "@type": "Review",
@@ -319,14 +368,14 @@
             "@type": "Person",
             "name": "carla majano"
           },
-          "datePublished": "4 years ago",
           "reviewBody": "Sal was absolutely amazing, extremely  professional. We contacted him to paint an office for us, he was able to meet our needs at an extremely short notice. He was easy to communicate with through out the entire process. The price was reasonable considering the short notice. He sent us pictures, before and after, updates. He was kind, respectful. I will recommend to anyone in need of someone reliable. Thank you again Sal!",
           "reviewRating": {
             "@type": "Rating",
             "ratingValue": "5",
             "bestRating": "5",
             "worstRating": "1"
-          }
+          },
+          "datePublished": "2022-04-22"
         },
         {
           "@type": "Review",
@@ -334,14 +383,14 @@
             "@type": "Person",
             "name": "Carmerica Torres"
           },
-          "datePublished": "4 years ago",
           "reviewBody": "Amazing experience, quick and professional!!!",
           "reviewRating": {
             "@type": "Rating",
             "ratingValue": "5",
             "bestRating": "5",
             "worstRating": "1"
-          }
+          },
+          "datePublished": "2022-03-25"
         },
         {
           "@type": "Review",
@@ -349,14 +398,14 @@
             "@type": "Person",
             "name": "laura martinko"
           },
-          "datePublished": "4 years ago",
           "reviewBody": "Mr. Sal did a beautiful job painting all my bedrooms! He was extremely professional and his prices were fantastic! I recommend him to all my friends now!!",
           "reviewRating": {
             "@type": "Rating",
             "ratingValue": "5",
             "bestRating": "5",
             "worstRating": "1"
-          }
+          },
+          "datePublished": "2022-03-24"
         }
       ]
     },
@@ -631,7 +680,7 @@
             </div>
             <div class="st-review-carousel-dots" role="group" aria-label="Google review pages"></div>
             <p class="st-google-review-links"><a href="https://share.google/WfeqOL0v1ni1DC3Mh" target="_blank" rel="noopener noreferrer">See our Google profile &amp; leave a review</a></p>
-            <script id="google-reviews-seed" type="application/json">{"ratingValue":5,"reviewCount":14,"reviews":[{"name":"Michael Martinko","meta":"Google review","date":"1 year ago","text":"The owner at Sal's made this experience seamless. He answered my call on the 1st attempt. Asked all the right questions. Was easy to schedule a time with to do a free estimate. Came out and delivered the quote before other vendors even called me back. And had me on the schedule for the work the following Monday.\n\nThe high praises continued when work started. The team arrived on time, covered everything that could get dust / paint on it, and then did an A+ paint, spackle, and leveling job on some challenging walls and ceilings.\n\nWould call again for my next project no questions asked. Fair rates as well. 5 stars, thanks Sal's!!","stars":5,"avatarColor":"#1a56c4"},{"name":"Venus Vargas","meta":"Google review","date":"1 year ago","text":"Timely, professional and reliable. Definitely would recommend and will be using this service again in the near future!","stars":5,"avatarColor":"#c0392b"},{"name":"G Storm Sanks","meta":"Google review","date":"2 years ago","text":"From the very first text to the end of the job, Sal and team was very professional and did a great job. Sal offered soft recommendation on paint colors, no hidden fees, work was completed on time. We hope to have him back soon. Please reach out to Sal for your future paining needs. A+++","stars":5,"avatarColor":"#7d3c98"},{"name":"carla majano","meta":"Google review","date":"4 years ago","text":"Sal was absolutely amazing, extremely  professional. We contacted him to paint an office for us, he was able to meet our needs at an extremely short notice. He was easy to communicate with through out the entire process. The price was reasonable considering the short notice. He sent us pictures, before and after, updates. He was kind, respectful. I will recommend to anyone in need of someone reliable. Thank you again Sal!","stars":5,"avatarColor":"#1e6b2e"},{"name":"Carmerica Torres","meta":"Google review","date":"4 years ago","text":"Amazing experience, quick and professional!!!","stars":5,"avatarColor":"#d35400"},{"name":"laura martinko","meta":"Google review","date":"4 years ago","text":"Mr. Sal did a beautiful job painting all my bedrooms! He was extremely professional and his prices were fantastic! I recommend him to all my friends now!!","stars":5,"avatarColor":"#117a65"}]}</script>
+            <script id="google-reviews-seed" type="application/json">{"ratingValue":5,"reviewCount":14,"reviews":[{"name":"Michael Martinko","meta":"Google review","date":"1 year ago","datePublished":"2024-11-20","text":"The owner at Sal's made this experience seamless. He answered my call on the 1st attempt. Asked all the right questions. Was easy to schedule a time with to do a free estimate. Came out and delivered the quote before other vendors even called me back. And had me on the schedule for the work the following Monday.\n\nThe high praises continued when work started. The team arrived on time, covered everything that could get dust / paint on it, and then did an A+ paint, spackle, and leveling job on some challenging walls and ceilings.\n\nWould call again for my next project no questions asked. Fair rates as well. 5 stars, thanks Sal's!!","stars":5,"avatarColor":"#1a56c4"},{"name":"Venus Vargas","meta":"Google review","date":"1 year ago","datePublished":"2024-09-21","text":"Timely, professional and reliable. Definitely would recommend and will be using this service again in the near future!","stars":5,"avatarColor":"#c0392b"},{"name":"G Storm Sanks","meta":"Google review","date":"2 years ago","datePublished":"2023-10-22","text":"From the very first text to the end of the job, Sal and team was very professional and did a great job. Sal offered soft recommendation on paint colors, no hidden fees, work was completed on time. We hope to have him back soon. Please reach out to Sal for your future paining needs. A+++","stars":5,"avatarColor":"#7d3c98"},{"name":"carla majano","meta":"Google review","date":"4 years ago","datePublished":"2022-04-22","text":"Sal was absolutely amazing, extremely  professional. We contacted him to paint an office for us, he was able to meet our needs at an extremely short notice. He was easy to communicate with through out the entire process. The price was reasonable considering the short notice. He sent us pictures, before and after, updates. He was kind, respectful. I will recommend to anyone in need of someone reliable. Thank you again Sal!","stars":5,"avatarColor":"#1e6b2e"},{"name":"Carmerica Torres","meta":"Google review","date":"4 years ago","datePublished":"2022-03-25","text":"Amazing experience, quick and professional!!!","stars":5,"avatarColor":"#d35400"},{"name":"laura martinko","meta":"Google review","date":"4 years ago","datePublished":"2022-03-24","text":"Mr. Sal did a beautiful job painting all my bedrooms! He was extremely professional and his prices were fantastic! I recommend him to all my friends now!!","stars":5,"avatarColor":"#117a65"}]}</script>
           </div>
           <div class="st-map-panel" aria-label="Sal's Painting on Google Maps">
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3029.996521205878!2d-74.2174052!3d40.58583219999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24be16dffced7%3A0x615b5ab5933b0305!2sSal&#39;s%20Painting%20%26%20basic%20renovations!5e0!3m2!1sen!2sus!4v1778553489814!5m2!1sen!2sus" title="Sal's Painting on Google Maps" loading="lazy" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>

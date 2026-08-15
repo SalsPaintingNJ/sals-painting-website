@@ -22,6 +22,7 @@ import {
   foot,
 } from "./page-build-lib.mjs";
 import { SEO, validateAllSeo } from "./seo-meta.mjs";
+import { writeSitemap } from "./build-sitemap.mjs";
 import {
   aboutPageSchema,
   contactPageSchema,
@@ -477,7 +478,14 @@ const HOW_FAQS = [
 
 writeFileSync(
   join(ROOT, "how-we-work.html"),
-  `${head({ title: P["how-we-work"].title, desc: P["how-we-work"].description, keywords: P["how-we-work"].keywords, canonical: `${S.url}/how-we-work.html`, extraSchema: schemaScript(extraPageSchema({ slug: "how-we-work", title: P["how-we-work"].title, description: P["how-we-work"].description, crumbName: "How We Work", faqs: HOW_FAQS })) })}
+  `${head({ title: P["how-we-work"].title, desc: P["how-we-work"].description, keywords: P["how-we-work"].keywords, canonical: `${S.url}/how-we-work.html`, extraSchema: schemaScript(extraPageSchema({ slug: "how-we-work", title: P["how-we-work"].title, description: P["how-we-work"].description, crumbName: "How We Work", faqs: HOW_FAQS, howTo: {
+    name: "How Sal's Painting estimates and completes a painting job",
+    steps: [
+      { name: "Call, text, or form", text: "Share your town, rooms or elevations, and timing. Estimates are free." },
+      { name: "Walkthrough or photos", text: "Prep is listed before the price. Smaller scopes can start from photos; larger interiors and exteriors get a walkthrough." },
+      { name: "Job and walkthrough", text: "Sal is the same contact from start to cleanup, with a finish walk before last payment." },
+    ],
+  } })) })}
 <body>
   <a class="skip-nav" href="#main-content">Skip to main content</a>
   <div id="site-header-include"></div>
@@ -703,39 +711,8 @@ writeFileSync(
 </html>`,
 );
 
-const urls = [
-  "",
-  "about.html",
-  "contact.html",
-  "gallery.html",
-  "pricing.html",
-  "service-areas.html",
-  "service-guarantee.html",
-  "interior-painting.html",
-  "exterior-painting.html",
-  "drywall-repair-prep.html",
-  "trim-doors-ceilings.html",
-  "accent-walls.html",
-  "deck-fence-staining.html",
-  "basic-renovations.html",
-  "cabinet-painting.html",
-  "rental-property-painting.html",
-  "how-we-work.html",
-  "color-consultation.html",
-  "faqs.html",
-  "privacy-policy.html",
-  ...CITIES.map(([s]) => `${s}.html`),
-];
-
-writeFileSync(
-  join(ROOT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${S.url}/${u}</loc><changefreq>monthly</changefreq><priority>${u === "" ? "1.0" : "0.8"}</priority></url>`).join("\n")}
-</urlset>`,
-);
-
-console.log("Wrote remaining pages + sitemap");
+const sitemapCount = writeSitemap(ROOT);
+console.log(`Wrote remaining pages + sitemap (${sitemapCount} URLs)`);
 
 writeFileSync(
   join(ROOT, "llms.txt"),
@@ -782,6 +759,9 @@ writeFileSync(
 - Color Guidance: https://salspaintingrenovation.com/color-consultation.html
 - FAQs: https://salspaintingrenovation.com/faqs.html
 - Contact: https://salspaintingrenovation.com/contact.html
+- Sitemap: https://salspaintingrenovation.com/sitemap.xml
+
+AI discovery files: [llms.txt](https://salspaintingrenovation.com/llms.txt) · [ai.txt](https://salspaintingrenovation.com/ai.txt)
 
 ## Service Area Town Pages
 ${CITIES.map(([slug, name]) => `- ${name}: https://salspaintingrenovation.com/${slug}.html`).join("\n")}

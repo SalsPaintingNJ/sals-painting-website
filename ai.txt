@@ -1,0 +1,14 @@
+# Sal's Painting & Basic Renovations — AI discovery file
+# https://salspaintingrenovation.com/
+
+Primary structured site summary for LLM crawlers:
+https://salspaintingrenovation.com/llms.txt
+
+Additional discovery:
+https://salspaintingrenovation.com/sitemap.xml
+https://salspaintingrenovation.com/robots.txt
+
+Business: Sal's Painting & Basic Renovations
+Location: Carteret, Middlesex County, New Jersey
+Phone: (727) 644-7674
+Website: https://salspaintingrenovation.com/

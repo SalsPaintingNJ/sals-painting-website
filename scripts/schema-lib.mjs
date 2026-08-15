@@ -15,8 +15,13 @@ export const IDS = {
   business: `${BASE}/#business`,
   founder: `${BASE}/#founder`,
   website: `${BASE}/#website`,
+  logo: `${BASE}/#logo`,
   pricingCatalog: `${BASE}/pricing.html#offer-catalog`,
 };
+
+const SAME_AS = [S.facebook, S.googleProfile, S.hasMap];
+const LOGO_URL = `${BASE}/Images/SalsLogo-512.webp`;
+const HERO_URL = `${BASE}/Images/SalsHeroImage.webp`;
 
 export const AREA_SERVED = [
   ...CITY_NAV.map(([slug, name]) => ({ "@type": "City", name: `${name}, NJ` })),
@@ -50,19 +55,40 @@ function stripHtml(html) {
     .trim();
 }
 
+function isoDate(value) {
+  const text = String(value || "");
+  const match = text.match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : "";
+}
+
 function reviewNodes() {
-  return (REVIEWS.reviews || []).slice(0, 6).map((r) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: r.name },
-    datePublished: r.date,
-    reviewBody: r.text,
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: String(r.stars || 5),
-      bestRating: "5",
-      worstRating: "1",
-    },
-  }));
+  return (REVIEWS.reviews || []).slice(0, 6).map((r) => {
+    const published = isoDate(r.datePublished || r.createTime || r.date);
+    const node = {
+      "@type": "Review",
+      author: { "@type": "Person", name: r.name },
+      reviewBody: r.text,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(r.stars || 5),
+        bestRating: "5",
+        worstRating: "1",
+      },
+    };
+    if (published) node.datePublished = published;
+    return node;
+  });
+}
+
+function logoEntity() {
+  return {
+    "@type": "ImageObject",
+    "@id": IDS.logo,
+    url: LOGO_URL,
+    contentUrl: LOGO_URL,
+    name: `${S.name} logo`,
+    caption: S.name,
+  };
 }
 
 function organizationEntity() {
@@ -70,12 +96,23 @@ function organizationEntity() {
     "@type": "Organization",
     "@id": IDS.org,
     name: S.name,
+    legalName: S.name,
     alternateName: S.short,
     url: `${BASE}/`,
-    logo: `${BASE}/Images/SalsLogo-512.webp`,
-    image: `${BASE}/Images/SalsHeroImage.webp`,
+    logo: { "@id": IDS.logo },
+    image: HERO_URL,
+    email: S.email,
+    telephone: "+1-727-644-7674",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "54 Charles St",
+      addressLocality: S.city,
+      addressRegion: "NJ",
+      postalCode: "07008",
+      addressCountry: "US",
+    },
     founder: { "@id": IDS.founder },
-    sameAs: [S.facebook, S.googleProfile],
+    sameAs: SAME_AS,
   };
 }
 
@@ -105,12 +142,31 @@ function businessEntity({ includeReviews = false } = {}) {
     url: `${BASE}/`,
     telephone: "+1-727-644-7674",
     email: S.email,
-    image: `${BASE}/Images/SalsHeroImage.webp`,
-    logo: `${BASE}/Images/SalsLogo-512.webp`,
+    image: [HERO_URL, LOGO_URL],
+    logo: { "@id": IDS.logo },
     description: "Residential house painter in Carteret, NJ serving Middlesex County.",
     priceRange: "$$",
+    currenciesAccepted: "USD",
+    foundingDate: "2015",
+    slogan: "Residential painting in Carteret and Middlesex County, NJ",
+    hasMap: S.hasMap,
+    hasOfferCatalog: { "@id": IDS.pricingCatalog },
     parentOrganization: { "@id": IDS.org },
     founder: { "@id": IDS.founder },
+    knowsAbout: [
+      "Interior house painting",
+      "Exterior house painting",
+      "Drywall repair",
+      "Deck and fence staining",
+      "Cabinet painting",
+      "Rental property painting",
+      "Residential painting",
+    ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      name: "Request a free painting estimate",
+      target: `${BASE}/contact.html`,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "54 Charles St",
@@ -139,7 +195,7 @@ function businessEntity({ includeReviews = false } = {}) {
         telephone: "+1-727-644-7674",
         contactType: "customer service",
         email: S.email,
-        areaServed: "US",
+        areaServed: "US-NJ",
         availableLanguage: ["English"],
       },
     ],
@@ -150,7 +206,7 @@ function businessEntity({ includeReviews = false } = {}) {
       bestRating: "5",
       worstRating: "1",
     },
-    sameAs: [S.facebook, S.googleProfile],
+    sameAs: SAME_AS,
   };
   if (includeReviews) entity.review = reviewNodes();
   return entity;
@@ -220,6 +276,42 @@ function serviceEntity({ url, name, description, serviceType, imageUrl, areaServ
   };
 }
 
+export function howToEntity(url, { name, steps }) {
+  const items = (steps || [])
+    .map((step, index) => {
+      const stepName = stripHtml(step.name || step.title || "");
+      const text = stripHtml(step.text || step.description || "");
+      if (!stepName || !text) return null;
+      return {
+        "@type": "HowToStep",
+        position: index + 1,
+        name: stepName,
+        text,
+      };
+    })
+    .filter(Boolean);
+  if (items.length < 2) return null;
+  return {
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name,
+    description: name,
+    url,
+    step: items,
+  };
+}
+
+function primaryImageEntity(url, imageUrl, name, description) {
+  return {
+    "@type": "ImageObject",
+    "@id": `${url}#primary-image`,
+    url: imageUrl,
+    contentUrl: imageUrl,
+    name,
+    description,
+  };
+}
+
 export function faqEntity(url, faqs) {
   const items = (faqs || [])
     .map(([q, a]) => {
@@ -281,7 +373,7 @@ function offerItem(name, description, low, high) {
 }
 
 function baseGraph({ includeReviews = false } = {}) {
-  return [organizationEntity(), founderEntity(), businessEntity({ includeReviews }), websiteEntity()];
+  return [logoEntity(), organizationEntity(), founderEntity(), businessEntity({ includeReviews }), websiteEntity()];
 }
 
 function graphPayload(nodes) {
@@ -342,11 +434,19 @@ export function servicePageSchema({ slug, url, title, description, serviceName, 
     imageUrl,
     serviceId,
   });
+  const primaryImage = primaryImageEntity(url, imageUrl, serviceName, description);
   return [
     ...baseGraph(),
     breadcrumbEntity(url, crumbs),
+    primaryImage,
     service,
-    webpageEntity({ url, title, description, mainEntityId: serviceId }),
+    webpageEntity({
+      url,
+      title,
+      description,
+      mainEntityId: serviceId,
+      extra: { primaryImageOfPage: { "@id": primaryImage["@id"] } },
+    }),
     faqEntity(url, faqs),
   ];
 }
@@ -376,11 +476,19 @@ export function cityPageSchema({ slug, url, title, description, faqs, imageNum, 
     ],
     serviceId,
   });
+  const primaryImage = primaryImageEntity(url, imageUrl, `House painter in ${cityName}, NJ`, description);
   return [
     ...baseGraph(),
     breadcrumbEntity(url, crumbs),
+    primaryImage,
     service,
-    webpageEntity({ url, title, description, mainEntityId: serviceId }),
+    webpageEntity({
+      url,
+      title,
+      description,
+      mainEntityId: serviceId,
+      extra: { primaryImageOfPage: { "@id": primaryImage["@id"] } },
+    }),
     faqEntity(url, faqs),
   ];
 }
@@ -535,22 +643,35 @@ export function serviceAreasPageSchema({ title, description, citySlugs, faqs }) 
     breadcrumbEntity(url, crumbs),
     itemList,
     service,
-    webpageEntity({ url, title, description, mainEntityId: listId }),
+    webpageEntity({
+      url,
+      title,
+      description,
+      pageType: "CollectionPage",
+      mainEntityId: listId,
+    }),
     faqEntity(url, faqs),
   ];
 }
 
-export function extraPageSchema({ slug, title, description, crumbName, faqs }) {
+export function extraPageSchema({ slug, title, description, crumbName, faqs, howTo }) {
   const url = `${BASE}/${slug}.html`;
   const crumbs = [
     { name: "Home", item: `${BASE}/` },
     { name: crumbName, item: url },
   ];
+  const howToNode = howTo ? howToEntity(url, howTo) : null;
   const graph = [
     ...baseGraph(),
     breadcrumbEntity(url, crumbs),
-    webpageEntity({ url, title, description, mainEntityId: faqs ? `${url}#faq` : IDS.business }),
+    webpageEntity({
+      url,
+      title,
+      description,
+      mainEntityId: howToNode ? howToNode["@id"] : faqs ? `${url}#faq` : IDS.business,
+    }),
   ];
+  if (howToNode) graph.push(howToNode);
   if (faqs) graph.push(faqEntity(url, faqs));
   return graph;
 }
