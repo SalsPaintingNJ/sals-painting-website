@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeFileSync, readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { CITY_NAV } from "./cities-data.mjs";
@@ -34,6 +34,7 @@ import {
 } from "./schema-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const REVIEWS = JSON.parse(readFileSync(join(ROOT, "data", "google-reviews.json"), "utf8"));
 const P = SEO.pages;
 validateAllSeo();
 
@@ -754,7 +755,7 @@ writeFileSync(
 - Legal Name: Sal's Painting & Basic Renovations
 - State: New Jersey
 - Specialization: Residential painting contractor
-- Google Rating: 5.0 stars (14 reviews)
+- Google Rating: ${Number(REVIEWS.ratingValue || 5).toFixed(1)} stars (${Number(REVIEWS.reviewCount || 0)} reviews)
 - Founded: 2015
 - Google Business Profile: https://share.google/WfeqOL0v1ni1DC3Mh
 - Facebook: https://www.facebook.com/SalsPaintingNJ
