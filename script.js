@@ -101,7 +101,7 @@ function initHeroParallax() {
   const hero = document.querySelector("body.home-landing .hero");
   if (!hero) return;
 
-  const layers = hero.querySelectorAll(".hero-panels, .hero-cutout-wrap, .hero-overlay");
+  const layers = hero.querySelectorAll(".hero-panels, .hero-overlay");
   if (!layers.length) return;
 
   let ticking = false;
