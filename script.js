@@ -181,10 +181,15 @@ function initParallaxBands() {
     const rect = band.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > vh) return;
 
-    if (
-      band.classList.contains("work-teaser--parallax") ||
-      band.classList.contains("contact-section--parallax")
-    ) {
+    if (band.classList.contains("contact-section--parallax")) {
+      const t = bandScrollProgress(band, vh);
+      const scale = (1 + t * 0.08).toFixed(4);
+      target.style.setProperty("--st-band-scale", scale);
+      target.style.setProperty("--st-band-shift", "0px");
+      return;
+    }
+
+    if (band.classList.contains("work-teaser--parallax")) {
       applySymmetricParallax(target, band, { intensity: 0.72 });
       return;
     }
@@ -323,45 +328,50 @@ function initSiteChrome() {
 }
 
 function initFormHandlers() {
-  const heroForm = document.getElementById("hero-contact-form");
-  const formSuccess = document.getElementById("form-success");
+  document.querySelectorAll("form.contact-form").forEach((form) => {
+    if (form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
 
-  if (!heroForm || !formSuccess) return;
+    const success =
+      document.getElementById(`${form.id}-success`) ||
+      form.parentElement?.querySelector(".form-success") ||
+      document.getElementById("form-success");
 
-  heroForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-    const submitBtn = heroForm.querySelector("[type='submit']");
-    const originalText = submitBtn.textContent;
+      const submitBtn = form.querySelector("[type='submit']");
+      const originalText = submitBtn.textContent;
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
 
-    try {
-      const res = await fetch(heroForm.action, {
-        method: "POST",
-        body: new FormData(heroForm),
-        headers: { Accept: "application/json" },
-      });
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
 
-      if (res.ok) {
-        submitBtn.textContent = "Sent! ✓";
-        setTimeout(() => {
-          heroForm.hidden = true;
-          formSuccess.hidden = false;
+        if (res.ok) {
+          submitBtn.textContent = "Sent! ✓";
+          setTimeout(() => {
+            form.hidden = true;
+            if (success) success.hidden = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }, 1800);
+        } else {
           submitBtn.disabled = false;
           submitBtn.textContent = originalText;
-        }, 1800);
-      } else {
+          alert("Something went wrong. Please call (727) 644-7674 directly.");
+        }
+      } catch {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
-        alert("Something went wrong. Please call (727) 644-7674 directly.");
+        alert("Could not send. Please call (727) 644-7674 directly.");
       }
-    } catch {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
-      alert("Could not send. Please call (727) 644-7674 directly.");
-    }
+    });
   });
 }
 

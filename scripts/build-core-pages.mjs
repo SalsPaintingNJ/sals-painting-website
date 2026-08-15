@@ -3,6 +3,7 @@ import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { SEO, validateAllSeo } from "./seo-meta.mjs";
 import { homePageSchema, schemaScript } from "./schema-lib.mjs";
+import { contactForm } from "./page-build-lib.mjs";
 
 validateAllSeo();
 const HSEO = SEO.home;
@@ -88,7 +89,7 @@ writeFileSync(
         <div class="hero-panel hero-panel--right hero-panel--photo"></div>
       </div>
       <div class="hero-cutout-wrap" aria-hidden="true">
-        <img class="hero-cutout" src="Images/SalBrochure-cutout.webp" alt="" role="presentation" width="1103" height="1426" loading="eager" decoding="async">
+        <img class="hero-cutout" src="Images/SalBrochure-cutout.webp" alt="" role="presentation" width="591" height="934" loading="eager" decoding="async">
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
@@ -97,25 +98,7 @@ writeFileSync(
           <p class="card-eyebrow">Get a free quote</p>
           <p class="card-name">Talk to Sal Today</p>
           <p class="card-note">Fill out the form and Sal will get back to you about your project.</p>
-          <form class="contact-form" action="${S.formspree}" method="POST" id="hero-contact-form">
-            <div class="form-group"><label for="cf-name">Your Name</label><input type="text" id="cf-name" name="name" placeholder="First and last name" required autocomplete="name"></div>
-            <div class="form-group"><label for="cf-phone">Phone Number</label><input type="tel" id="cf-phone" name="phone" placeholder="(727) 000-0000" autocomplete="tel"></div>
-            <div class="form-group"><label for="cf-service">Service Needed</label>
-              <select id="cf-service" name="service" required>
-                <option value="" disabled selected>Select a service...</option>
-                <option>Interior Painting</option><option>Exterior Painting</option><option>Drywall Repair &amp; Prep</option>
-                <option>Trim, Doors &amp; Ceilings</option><option>Accent Walls</option><option>Deck &amp; Fence Staining</option>
-                <option>Basic Renovations</option><option>Not sure - need advice</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="cf-message">Tell us about the job</label><textarea id="cf-message" name="message" placeholder="Rooms, surfaces, town, timeline..." rows="3"></textarea></div>
-            <input type="hidden" name="_subject" value="New quote request - ${S.name}">
-            <input type="hidden" name="_next" value="${S.url}/thank-you.html">
-            <div class="honeypot-field" aria-hidden="true"><label for="cf-gotcha">Leave blank</label><input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-            <button type="submit" class="btn btn-primary btn-full">Send My Request</button>
-            <p class="form-note">Or call directly: <a href="tel:${S.tel}">${S.phone}</a></p>
-          </form>
-          <div class="form-success" id="form-success" aria-live="polite" hidden><p class="form-success-msg">Thanks! Sal will be in touch shortly.</p></div>
+          ${contactForm("", `Website form - ${S.name}`, { page: "index.html" })}
         </aside>
         <div class="hero-copy">
           <p class="eyebrow hero-enter hero-enter--from-left hero-enter--d1">Interior · Exterior · Drywall · Trim · Decks · Renovations</p>
@@ -210,13 +193,13 @@ writeFileSync(
         <div class="section-heading">
           <p class="eyebrow reveal-left">Proof of work</p>
           <h2 class="reveal-left stagger-1">Real Jobs, Real Results</h2>
-          <p class="reveal stagger-2">Every photo is from an actual completed project across Middlesex County.</p>
+          <p class="reveal stagger-2">A look at interior, exterior, trim, and deck work — browse the gallery for project photos without guessing at unnamed jobs.</p>
         </div>
         <div class="work-teaser-grid">
-          <a class="work-thumb slide-enter slide-enter--left stagger-1" href="gallery.html?filter=interior"><img src="${G(2)}" alt="Interior painting project Carteret NJ" loading="lazy" width="824" height="824"><span class="work-thumb-label">Interior</span></a>
-          <a class="work-thumb slide-enter slide-enter--right stagger-2" href="gallery.html?filter=exterior"><img src="${G(4)}" alt="Exterior painting Middlesex County" loading="lazy" width="824" height="824"><span class="work-thumb-label">Exterior</span></a>
-          <a class="work-thumb slide-enter slide-enter--top stagger-3" href="gallery.html?filter=trim"><img src="${G(5)}" alt="Trim and door painting NJ" loading="lazy" width="824" height="824"><span class="work-thumb-label">Trim &amp; Doors</span></a>
-          <a class="work-thumb slide-enter slide-enter--bottom stagger-4" href="gallery.html?filter=deck"><img src="${G(14)}" alt="Deck staining Carteret area" loading="lazy" width="824" height="824"><span class="work-thumb-label">Decks</span></a>
+          <a class="work-thumb slide-enter slide-enter--left stagger-1" href="gallery.html?filter=interior"><img src="Images/stock/interior-02.webp" alt="Interior painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Interior</span></a>
+          <a class="work-thumb slide-enter slide-enter--right stagger-2" href="gallery.html?filter=exterior"><img src="Images/stock/exterior-01.webp" alt="Exterior house painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Exterior</span></a>
+          <a class="work-thumb slide-enter slide-enter--top stagger-3" href="gallery.html?filter=trim"><img src="Images/stock/trim-01.webp" alt="Trim and door painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Trim &amp; Doors</span></a>
+          <a class="work-thumb slide-enter slide-enter--bottom stagger-4" href="gallery.html?filter=deck"><img src="Images/stock/deck-01.webp" alt="Deck staining" loading="lazy" width="824" height="824"><span class="work-thumb-label">Decks</span></a>
         </div>
         <div class="work-teaser-cta reveal"><a class="btn btn-ghost" href="gallery.html">See All Projects &rarr;</a></div>
       </div>
@@ -227,7 +210,7 @@ writeFileSync(
         <div class="section-heading">
           <p class="eyebrow reveal-left">Where we work</p>
           <h2 class="reveal-left stagger-1">Middlesex County Service Area</h2>
-          <p class="reveal stagger-2">Based in ${S.city} — serving Carteret, Perth Amboy, Woodbridge, Edison, Rahway, Linden, and nearby Central NJ within roughly 25 miles.</p>
+          <p class="reveal stagger-2">Based in ${S.city} — serving Middlesex County and nearby Union County towns within roughly 25 miles, including Woodbridge, Edison, Elizabeth, New Brunswick, and the cities on the service areas page.</p>
         </div>
         <div class="st-map-review-shell reveal stagger-2">
           <div class="st-google-reviews-showcase">
@@ -344,7 +327,7 @@ writeFileSync(
         </div>
         <div class="faq-list">
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a1">Do you offer free estimates?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a1" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes — call or text Sal at ${S.phone}, or use the form on this page. You'll get a clear quote before any work begins.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a2">What areas do you serve?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a2" aria-hidden="true" inert><div class="faq-answer-inner"><p>Carteret, Perth Amboy, Woodbridge, Edison, Rahway, Linden, Iselin, Sayreville, South Amboy, and surrounding ${S.county} communities within roughly 25 miles of Carteret.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a2">What areas do you serve?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a2" aria-hidden="true" inert><div class="faq-answer-inner"><p>Carteret and nearby Middlesex and Union County towns within roughly 25 miles — including Woodbridge, Edison, Elizabeth, New Brunswick, Metuchen, and the full list on the service areas page.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a3">Do you handle drywall repair before painting?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a3" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes. Patching, sanding, and priming are part of the service when walls need more than a quick repaint.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a4">Are evenings and weekends available?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a4" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes — 7 days a week, 7 AM to 9 PM. Sal works around occupied homes and busy schedules.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a5">How much does house painting cost in Middlesex County?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a5" aria-hidden="true" inert><div class="faq-answer-inner"><p>Single rooms often start around $350–$800; whole homes and exteriors vary by prep and size. See the <a href="pricing.html">pricing guide</a> for ballparks — Sal quotes your exact scope free after walkthrough or photos.</p></div></div></div>
@@ -378,7 +361,7 @@ writeFileSync(
       </div>
     </section>
 
-    <section id="contact" class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.30">
+    <section id="contact" class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.14">
       <div class="container contact-inner reveal-scale">
         <p class="eyebrow">Ready to get started?</p>
         <h2>Call or text Sal today.</h2>

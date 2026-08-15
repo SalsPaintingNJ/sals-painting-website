@@ -140,8 +140,92 @@
           "name": "South Amboy, NJ"
         },
         {
+          "@type": "City",
+          "name": "Avenel, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Port Reading, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Sewaren, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Fords, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Keasbey, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Colonia, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Clark, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Elizabeth, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Metuchen, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Roselle, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Cranford, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Roselle Park, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Union, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Kenilworth, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "South Plainfield, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "New Brunswick, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Highland Park, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Piscataway, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "Old Bridge, NJ"
+        },
+        {
+          "@type": "City",
+          "name": "East Brunswick, NJ"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Middlesex County, New Jersey"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Union County, New Jersey"
         }
       ],
       "openingHoursSpecification": [
@@ -347,7 +431,7 @@
           "name": "What areas do you serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Carteret, Perth Amboy, Woodbridge, Edison, Rahway, Linden, Iselin, Sayreville, South Amboy, and Middlesex County."
+            "text": "Carteret and nearby Middlesex and Union County towns including Woodbridge, Edison, Elizabeth, New Brunswick, and the communities listed on the service areas page."
           }
         },
         {
@@ -387,7 +471,7 @@
         <div class="hero-panel hero-panel--right hero-panel--photo"></div>
       </div>
       <div class="hero-cutout-wrap" aria-hidden="true">
-        <img class="hero-cutout" src="Images/SalBrochure-cutout.webp" alt="" role="presentation" width="1103" height="1426" loading="eager" decoding="async">
+        <img class="hero-cutout" src="Images/SalBrochure-cutout.webp" alt="" role="presentation" width="591" height="934" loading="eager" decoding="async">
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
@@ -397,24 +481,31 @@
           <p class="card-name">Talk to Sal Today</p>
           <p class="card-note">Fill out the form and Sal will get back to you about your project.</p>
           <form class="contact-form" action="https://formspree.io/f/xnnggyzp" method="POST" id="hero-contact-form">
-            <div class="form-group"><label for="cf-name">Your Name</label><input type="text" id="cf-name" name="name" placeholder="First and last name" required autocomplete="name"></div>
-            <div class="form-group"><label for="cf-phone">Phone Number</label><input type="tel" id="cf-phone" name="phone" placeholder="(727) 000-0000" autocomplete="tel"></div>
-            <div class="form-group"><label for="cf-service">Service Needed</label>
-              <select id="cf-service" name="service" required>
-                <option value="" disabled selected>Select a service...</option>
-                <option>Interior Painting</option><option>Exterior Painting</option><option>Drywall Repair &amp; Prep</option>
-                <option>Trim, Doors &amp; Ceilings</option><option>Accent Walls</option><option>Deck &amp; Fence Staining</option>
-                <option>Basic Renovations</option><option>Not sure - need advice</option>
-              </select>
+              <div class="form-group">
+                <label for="cf-name">Name</label>
+                <input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="cf-phone">Phone</label>
+                <input type="tel" id="cf-phone" name="phone" placeholder="(727) 000-0000" required autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="cf-description">Description</label>
+                <textarea id="cf-description" name="description" placeholder="What do you need done?" rows="4" required></textarea>
+              </div>
+              <input type="hidden" name="page" value="index.html">
+              <input type="hidden" name="_subject" value="Website form - Sal's Painting &amp; Basic Renovations">
+              <input type="hidden" name="_next" value="https://salspaintingrenovation.com/thank-you.html">
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="cf-gotcha">Leave blank</label>
+                <input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Send</button>
+              <p class="form-note">Or call directly: <a href="tel:7276447674">(727) 644-7674</a></p>
+            </form>
+            <div class="form-success" id="hero-contact-form-success" aria-live="polite" hidden>
+              <p class="form-success-msg">Thanks! Sal will be in touch shortly.</p>
             </div>
-            <div class="form-group"><label for="cf-message">Tell us about the job</label><textarea id="cf-message" name="message" placeholder="Rooms, surfaces, town, timeline..." rows="3"></textarea></div>
-            <input type="hidden" name="_subject" value="New quote request - Sal's Painting & Basic Renovations">
-            <input type="hidden" name="_next" value="https://salspaintingrenovation.com/thank-you.html">
-            <div class="honeypot-field" aria-hidden="true"><label for="cf-gotcha">Leave blank</label><input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-            <button type="submit" class="btn btn-primary btn-full">Send My Request</button>
-            <p class="form-note">Or call directly: <a href="tel:7276447674">(727) 644-7674</a></p>
-          </form>
-          <div class="form-success" id="form-success" aria-live="polite" hidden><p class="form-success-msg">Thanks! Sal will be in touch shortly.</p></div>
         </aside>
         <div class="hero-copy">
           <p class="eyebrow hero-enter hero-enter--from-left hero-enter--d1">Interior · Exterior · Drywall · Trim · Decks · Renovations</p>
@@ -509,13 +600,13 @@
         <div class="section-heading">
           <p class="eyebrow reveal-left">Proof of work</p>
           <h2 class="reveal-left stagger-1">Real Jobs, Real Results</h2>
-          <p class="reveal stagger-2">Interior, exterior, trim, and outdoor wood projects across Middlesex County.</p>
+          <p class="reveal stagger-2">A look at interior, exterior, trim, and deck work — browse the gallery for project photos without guessing at unnamed jobs.</p>
         </div>
         <div class="work-teaser-grid">
-          <a class="work-thumb slide-enter slide-enter--left stagger-1" href="gallery.html?filter=interior"><img src="Images/gallery/gallery-02.webp" alt="Interior painting project" loading="lazy" width="824" height="824"><span class="work-thumb-label">Interior</span></a>
-          <a class="work-thumb slide-enter slide-enter--right stagger-2" href="gallery.html?filter=exterior"><img src="Images/gallery/gallery-03.webp" alt="Exterior house painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Exterior</span></a>
-          <a class="work-thumb slide-enter slide-enter--top stagger-3" href="gallery.html?filter=trim"><img src="Images/gallery/gallery-06.webp" alt="Trim painting and staircase finish" loading="lazy" width="824" height="824"><span class="work-thumb-label">Trim &amp; Doors</span></a>
-          <a class="work-thumb slide-enter slide-enter--bottom stagger-4" href="gallery.html?filter=deck"><img src="Images/gallery/gallery-12.webp" alt="Deck staining before and after" loading="lazy" width="824" height="824"><span class="work-thumb-label">Decks</span></a>
+          <a class="work-thumb slide-enter slide-enter--left stagger-1" href="gallery.html?filter=interior"><img src="Images/stock/interior-02.webp" alt="Interior painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Interior</span></a>
+          <a class="work-thumb slide-enter slide-enter--right stagger-2" href="gallery.html?filter=exterior"><img src="Images/stock/exterior-01.webp" alt="Exterior house painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Exterior</span></a>
+          <a class="work-thumb slide-enter slide-enter--top stagger-3" href="gallery.html?filter=trim"><img src="Images/stock/trim-01.webp" alt="Trim and door painting" loading="lazy" width="824" height="824"><span class="work-thumb-label">Trim &amp; Doors</span></a>
+          <a class="work-thumb slide-enter slide-enter--bottom stagger-4" href="gallery.html?filter=deck"><img src="Images/stock/deck-01.webp" alt="Deck staining" loading="lazy" width="824" height="824"><span class="work-thumb-label">Decks</span></a>
         </div>
         <div class="work-teaser-cta reveal"><a class="btn btn-ghost" href="gallery.html">See All Projects &rarr;</a></div>
       </div>
@@ -526,7 +617,7 @@
         <div class="section-heading">
           <p class="eyebrow reveal-left">Where we work</p>
           <h2 class="reveal-left stagger-1">Middlesex County Service Area</h2>
-          <p class="reveal stagger-2">Based in Carteret — serving Carteret, Perth Amboy, Woodbridge, Edison, Rahway, Linden, and nearby Central NJ within roughly 25 miles.</p>
+          <p class="reveal stagger-2">Based in Carteret — serving Middlesex County and nearby Union County towns within roughly 25 miles, including Woodbridge, Edison, Elizabeth, New Brunswick, and the cities on the service areas page.</p>
         </div>
         <div class="st-map-review-shell reveal stagger-2">
           <div class="st-google-reviews-showcase">
@@ -643,7 +734,7 @@
         </div>
         <div class="faq-list">
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a1">Do you offer free estimates?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a1" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes — call or text Sal at (727) 644-7674, or use the form on this page. You'll get a clear quote before any work begins.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a2">What areas do you serve?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a2" aria-hidden="true" inert><div class="faq-answer-inner"><p>Carteret, Perth Amboy, Woodbridge, Edison, Rahway, Linden, Iselin, Sayreville, South Amboy, and surrounding Middlesex County communities within roughly 25 miles of Carteret.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a2">What areas do you serve?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a2" aria-hidden="true" inert><div class="faq-answer-inner"><p>Carteret and nearby Middlesex and Union County towns within roughly 25 miles — including Woodbridge, Edison, Elizabeth, New Brunswick, Metuchen, and the full list on the service areas page.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a3">Do you handle drywall repair before painting?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a3" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes. Patching, sanding, and priming are part of the service when walls need more than a quick repaint.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a4">Are evenings and weekends available?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a4" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes — 7 days a week, 7 AM to 9 PM. Sal works around occupied homes and busy schedules.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a5">How much does house painting cost in Middlesex County?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a5" aria-hidden="true" inert><div class="faq-answer-inner"><p>Single rooms often start around $350–$800; whole homes and exteriors vary by prep and size. See the <a href="pricing.html">pricing guide</a> for ballparks — Sal quotes your exact scope free after walkthrough or photos.</p></div></div></div>
@@ -677,7 +768,7 @@
       </div>
     </section>
 
-    <section id="contact" class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.30">
+    <section id="contact" class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.14">
       <div class="container contact-inner reveal-scale">
         <p class="eyebrow">Ready to get started?</p>
         <h2>Call or text Sal today.</h2>

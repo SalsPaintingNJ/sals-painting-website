@@ -8,6 +8,8 @@ import {
   esc,
   head,
   heroPanelsGallery,
+  heroPanelsFrom,
+  STOCK_HERO,
   contactForm,
   faqBlock,
   renderSections,
@@ -17,6 +19,7 @@ import {
   foot,
 } from "./page-build-lib.mjs";
 import { citySections, EXTRA_FAQS, CITY_GALLERY } from "./city-sections.mjs";
+import { NEW_CITIES, extraFaqsFor, cityPhoto } from "./cities-data.mjs";
 import { SEO, validateAllSeo } from "./seo-meta.mjs";
 import { servicePageSchema, cityPageSchema, schemaScript } from "./schema-lib.mjs";
 
@@ -30,8 +33,10 @@ const SERVICES = [
     h1: "Interior Painting Services in Carteret & Middlesex County, NJ",
     meta: "Interior house painting in Carteret, NJ — walls, ceilings, bedrooms, kitchens, and whole-home repaints. Free estimates from Sal's Painting.",
     heroSet: 0,
+    stockHero: "interior",
     preview: "interior-painting",
     contentImg: 2,
+    contentStock: "Images/stock/interior-02.webp",
     mediaAlt: "Living room interior painting in Carteret and Middlesex County NJ",
     mediaCaption: "Living room walls and trim — interior repaint completed in Middlesex County",
     desc: "Walls, ceilings, trim, bedrooms, kitchens, hallways, and full-room repaint work with proper prep.",
@@ -40,7 +45,7 @@ const SERVICES = [
     sections: [
       { h2: "What interior painting actually includes", p: "Interior painting is more than rolling color on a wall. Sal's Painting preps surfaces first — patching nail holes, sanding rough spots, caulking gaps, and priming where the old finish is failing. That prep is what separates a paint job that lasts from one that peels in a season." },
       { h2: "Rooms and scopes Sal handles", list: ["Bedrooms, living rooms, and dining spaces", "Kitchens and hallways with trim detail", "Stairwells, ceilings, and accent walls", "Whole-home repaints during move-in or renovation"] },
-      { media: { n: 2, alt: "Living room interior painting Carteret NJ", caption: "Living room interior repaint — walls, ceiling, and trim detail in Middlesex County" } },
+      { media: { src: "Images/stock/interior-02.webp", alt: "Interior living room painting with walls and trim", caption: "Interior painting — walls, ceiling, and trim typical of Middlesex County homes", w: 824, h: 824 } },
       { note: "NJ humidity tip:", noteText: "Middlesex County homes near the Arthur Kill and Raritan Bay deal with moisture swings. Bathrooms, basements, and north-facing rooms often need moisture-resistant primer before topcoat — Sal flags that during the walkthrough." },
       { h2: "Interior painting in Carteret, Edison, and Woodbridge", p: "Sal's home base is <a href=\"carteret-painter.html\">Carteret</a>, with regular interior jobs in <a href=\"edison-painter.html\">Edison</a>, <a href=\"woodbridge-painter.html\">Woodbridge</a>, <a href=\"perth-amboy-painter.html\">Perth Amboy</a>, and <a href=\"rahway-painter.html\">Rahway</a>. Whether you need one bedroom refreshed or a whole-home repaint before listing, scope is quoted room-by-room so you know exactly what is included." },
       { h2: "Paint quality and finish choices", p: "Sal uses quality latex and acrylic paints suited for residential interiors. Eggshell and satin are common for walls; semi-gloss for <a href=\"trim-doors-ceilings.html\">trim, doors, and kitchens</a> where wipe-down matters. You'll discuss sheen and color before the job starts." },
@@ -68,8 +73,10 @@ const SERVICES = [
     h1: "Exterior House Painting in Carteret & Central NJ",
     meta: "Exterior painting in Carteret, NJ — siding, trim, shutters, doors, and curb-appeal updates across Middlesex County. Free estimates.",
     heroSet: 1,
+    stockHero: "exterior",
     preview: "exterior-painting",
     contentImg: 4,
+    contentStock: "Images/stock/exterior-01.webp",
     mediaAlt: "Exterior house painting Woodbridge Township Middlesex County NJ",
     mediaCaption: "Exterior siding and trim refresh — Woodbridge Township area home",
     desc: "Siding, trim, shutters, doors, and exterior surfaces that need a cleaner, longer-lasting finish.",
@@ -78,7 +85,7 @@ const SERVICES = [
     sections: [
       { h2: "Exterior painting built for New Jersey weather", p: "NJ exteriors take sun, rain, snow, and salt air depending on how close you are to the waterfront. Sal's Painting power-washes or scrapes failing paint, sands rough areas, primes bare wood or metal, and applies exterior-grade coatings rated for our climate." },
       { h2: "Common exterior scopes", list: ["Vinyl, wood, and fiber-cement siding", "Trim boards, soffits, and fascia", "Front doors, shutters, and porch columns", "Garage doors and railing paint/stain"] },
-      { media: { n: 4, alt: "Exterior house painting Woodbridge NJ", caption: "Full exterior repaint — siding and trim on a Woodbridge Township home" } },
+      { media: { src: "Images/stock/exterior-01.webp", alt: "Residential exterior house painting with siding and trim", caption: "Exterior house painting — siding and trim typical of Central New Jersey homes", w: 824, h: 824 } },
       { note: "Waterfront homes:", noteText: "Carteret, Perth Amboy, and South Amboy properties near the water see faster paint failure on south- and west-facing elevations. Sal inspects chalking, peeling, and soft wood before quoting — you won't get a quote that ignores bad substrate." },
       { h2: "Exterior painting near the Raritan Bay and Arthur Kill", p: "Waterfront towns like <a href=\"perth-amboy-painter.html\">Perth Amboy</a>, <a href=\"south-amboy-painter.html\">South Amboy</a>, and <a href=\"carteret-painter.html\">Carteret</a> need extra attention on south-facing siding and metal railings. Inland communities — <a href=\"edison-painter.html\">Edison</a>, <a href=\"woodbridge-painter.html\">Woodbridge</a>, <a href=\"sayreville-painter.html\">Sayreville</a> — still see heavy UV on second-story elevations. Sal quotes prep honestly for each exposure." },
       { h2: "Season and scheduling", p: "Exterior work runs spring through fall when temps and humidity allow proper cure times. Sal schedules around weather windows and communicates if a stretch of rain pushes a phase." },
@@ -106,8 +113,10 @@ const SERVICES = [
     h1: "Drywall Repair & Surface Prep in Carteret, NJ",
     meta: "Drywall repair, patching, sanding, and priming before painting in Carteret and Middlesex County. Sal's Painting handles prep right.",
     heroSet: 2,
+    stockHero: "drywall",
     preview: "drywall-repair-prep",
     contentImg: 13,
+    contentStock: "Images/stock/drywall-01.webp",
     mediaAlt: "Whole room drywall prep and interior painting Middlesex County NJ",
     mediaCaption: "Room transformation after skim, prime, and interior paint — Carteret area",
     desc: "Patching, sanding, priming, and surface prep so paint goes on smooth and stays flat.",
@@ -116,7 +125,7 @@ const SERVICES = [
     sections: [
       { h2: "Why prep matters more than the paint brand", p: "A premium paint over a bad patch still shows every bump. Sal's Painting patches holes from anchors, doorknob impacts, and old renovations; tapes seams; feathers edges; sands smooth; and primes before color goes up." },
       { h2: "Drywall repair scopes", list: ["Small holes and nail pops", "Medium patches after fixture removal", "Crack repair along seams and corners", "Skim-coat areas with texture mismatch", "Water-stain blocking primer where needed"] },
-      { media: { n: 13, alt: "Interior room after drywall repair and painting NJ", caption: "Whole-room finish after drywall prep — smooth walls ready for daily use" } },
+      { media: { src: "Images/stock/drywall-01.webp", alt: "Drywall repair and wall prep before interior painting", caption: "Drywall repair and prep — smooth walls before interior paint", w: 824, h: 824 } },
       { note: "Older Middlesex homes:", noteText: "Pre-war and post-war homes in Rahway, Linden, and Woodbridge often have plaster-over-lath or multiple patch generations. Sal identifies when a quick patch is enough vs. when a larger skim is the honest fix." },
       { h2: "Drywall repair in Rahway, Linden, and older Middlesex homes", p: "Homes in <a href=\"rahway-painter.html\">Rahway</a>, <a href=\"linden-painter.html\">Linden</a>, and <a href=\"woodbridge-painter.html\">Woodbridge</a> often have plaster cracks, layered patches, or doorknob holes in hallways. Sal chases cracks, tapes seams, and skims where needed before <a href=\"interior-painting.html\">interior painting</a> starts — so repairs don't telegraph through the new color." },
       { h2: "Bundled with painting", p: "Most drywall repair is quoted as part of an interior paint job. Standalone patch work is available for touch-up scopes — call with photos for a faster ballpark. See <a href=\"pricing.html\">drywall repair price ranges</a>." },
@@ -143,8 +152,10 @@ const SERVICES = [
     h1: "Trim, Door & Ceiling Painting in Middlesex County, NJ",
     meta: "Trim painting, door painting, and ceiling repaints in Carteret, NJ. Crisp lines and clean cut-in work from Sal's Painting.",
     heroSet: 3,
+    stockHero: "trim",
     preview: "trim-doors-ceilings",
     contentImg: 5,
+    contentStock: "Images/stock/trim-01.webp",
     mediaAlt: "Trim and door painting with crisp cut-in lines Middlesex County NJ",
     mediaCaption: "Trim and door detail — sharp cut-in on baseboards and casings",
     desc: "Baseboards, crown moulding, doors, casings, and ceiling repaints with sharp lines.",
@@ -153,7 +164,7 @@ const SERVICES = [
     sections: [
       { h2: "The details that define a finished room", p: "Walls get the attention, but trim and ceilings frame the space. Sal's Painting sands and deglosses old trim, caulks gaps, paints doors off hinges when needed, and cuts clean lines where wall meets ceiling." },
       { h2: "Trim and ceiling work", list: ["Baseboards, chair rail, and crown moulding", "Interior doors — slab and panel styles", "Window and door casings", "Ceiling repaints — flat white and color", "Handrails and built-in shelving"] },
-      { media: { n: 5, alt: "Trim door and baseboard painting Middlesex County", caption: "Trim and door painting — clean edges where wall meets woodwork" } },
+      { media: { src: "Images/stock/trim-01.webp", alt: "Trim and door painting with crisp cut-in lines", caption: "Trim and door painting — clean edges where wall meets woodwork", w: 824, h: 824 } },
       { note: "Yellowed trim:", noteText: "Oil-based trim from the 1990s often yellows over time. Sal may recommend a deglosser and waterborne enamel for a whiter, harder finish that holds up to cleaning." },
       { h2: "Trim painting in Woodbridge, Iselin, and Edison", p: "Colonials and split-levels in <a href=\"woodbridge-painter.html\">Woodbridge</a>, <a href=\"iselin-painter.html\">Iselin</a>, and <a href=\"edison-painter.html\">Edison</a> often need baseboard and casing refreshes when walls get new color. Sal coordinates trim sheen with your <a href=\"interior-painting.html\">interior wall paint</a> so the room reads finished, not half-done." },
       { h2: "Spray vs brush on doors", p: "Panel doors with detail often get brush-and-roll; flat slab doors can be sprayed in a controlled setup for a factory-smooth finish. Sal picks the method that matches your doors and timeline." },
@@ -181,8 +192,10 @@ const SERVICES = [
     h1: "Accent Wall Painting in Carteret & Middlesex County, NJ",
     meta: "Custom accent wall painting for living rooms, bedrooms, and dining spaces in Carteret, NJ. Bold color done right.",
     heroSet: 4,
+    stockHero: "accent",
     preview: "accent-walls",
     contentImg: 11,
+    contentStock: "Images/stock/accent-01.webp",
     mediaAlt: "Accent wall painting with trim detail Carteret Middlesex County NJ",
     mediaCaption: "Bold accent wall with trim detail — living space focal wall",
     desc: "Feature walls with bold color, clean edges, and proper primer for dramatic shifts.",
@@ -191,7 +204,7 @@ const SERVICES = [
     sections: [
       { h2: "One wall, big impact", p: "An accent wall anchors a room without repainting every surface. Sal's Painting helps you think through which wall catches natural light, how bold colors read in NJ north light vs south light, and what primer base a deep tone needs." },
       { h2: "Popular accent wall placements", list: ["Behind the bed in primary bedrooms", "Fireplace or TV walls in living rooms", "Dining room focal walls", "Entryway and staircase walls", "Home office video-call backgrounds"] },
-      { media: { n: 11, alt: "Accent wall painting feature wall NJ", caption: "Accent wall and trim detail — saturated color with crisp adjacent edges" } },
+      { media: { src: "Images/stock/accent-01.webp", alt: "Accent wall painting with crisp adjacent edges", caption: "Accent wall painting — saturated color with clean cut-in at corners", w: 824, h: 824 } },
       { note: "Color jump:", noteText: "Going from light beige to navy or forest green usually needs a tinted primer — otherwise you'll need four coats. Sal quotes coats honestly so the accent reads saturated, not muddy." },
       { h2: "Accent walls in Edison, Carteret, and Perth Amboy", p: "A single feature wall is one of the fastest <a href=\"interior-painting.html\">interior upgrades</a> Sal does in <a href=\"edison-painter.html\">Edison</a>, <a href=\"carteret-painter.html\">Carteret</a>, and <a href=\"perth-amboy-painter.html\">Perth Amboy</a>. Bedrooms, living rooms, and home offices each have a natural focal wall — Sal helps you pick it during the walkthrough." },
       { h2: "Beyond solid color", p: "Sal focuses on solid accent walls and two-tone schemes. Complex murals or wallpaper install are outside scope — but color blocking with crisp tape lines is absolutely in wheelhouse." },
@@ -219,8 +232,10 @@ const SERVICES = [
     h1: "Deck & Fence Staining in Carteret & Middlesex County, NJ",
     meta: "Deck staining and fence painting in Carteret, NJ. Protect outdoor wood from NJ weather with proper prep and stain.",
     heroSet: 5,
+    stockHero: "deck",
     preview: "deck-fence-staining",
     contentImg: 7,
+    contentStock: "Images/stock/deck-01.webp",
     mediaAlt: "Deck staining project Sayreville and Middlesex County NJ",
     mediaCaption: "Deck boards and railings — outdoor wood stain and protection",
     desc: "Deck boards, railings, pergolas, and fence lines cleaned, prepped, and stained or painted.",
@@ -229,7 +244,7 @@ const SERVICES = [
     sections: [
       { h2: "Outdoor wood needs a system, not a quick coat", p: "Decks and fences in Middlesex County face UV, rain, and freeze-thaw cycles. Sal's Painting washes away mildew, lets wood dry, sands or brightens where needed, and applies penetrating stain or solid-color deck coating rated for foot traffic." },
       { h2: "Deck and fence scopes", list: ["Pressure-treated and cedar decks", "Porch floors and stair treads", "Wood and vinyl fence staining/painting", "Pergolas, gazebos, and railings", "Small patio structures and planters"] },
-      { media: { n: 7, alt: "Deck staining Central NJ backyard", caption: "Deck staining — washed, prepped, and coated for NJ weather cycles" } },
+      { media: { src: "Images/stock/deck-01.webp", alt: "Wooden deck staining and outdoor wood protection", caption: "Deck staining — washed, prepped, and coated for New Jersey weather", w: 824, h: 824 } },
       { note: "Deck season:", noteText: "Deck stain needs dry wood — typically 48 hours without rain after washing and before coating. Sal schedules around spring/summer dry windows; fall jobs need earlier cutoff before temps drop." },
       { h2: "Deck staining in Sayreville, Woodbridge, and Carteret", p: "Backyard decks in <a href=\"sayreville-painter.html\">Sayreville</a>, <a href=\"woodbridge-painter.html\">Woodbridge</a>, and <a href=\"carteret-painter.html\">Carteret</a> take a beating from sun and rain. Sal schedules wash days and coat days around the forecast — stain applied too early or before rain fails within a season." },
       { h2: "Transparent vs solid stain", p: "Transparent and semi-transparent stains show grain but need more frequent refresh. Solid stain or deck paint hides gray wood and lasts longer on horizontal surfaces. Sal recommends based on wood age and your maintenance preference." },
@@ -257,8 +272,10 @@ const SERVICES = [
     h1: "Basic Home Renovations with Painting in Carteret, NJ",
     meta: "Light renovation work paired with painting and drywall in Carteret and Middlesex County. Practical updates from Sal's Painting.",
     heroSet: 6,
+    stockHero: "reno",
     preview: "basic-renovations",
     contentImg: 10,
+    contentStock: "Images/stock/reno-01.webp",
     mediaAlt: "Renovation finish painting Rahway Linden Middlesex County NJ",
     mediaCaption: "Post-renovation finish paint — walls and trim after kitchen or bath update",
     desc: "Practical renovation updates — patch, paint, and refresh without a full gut remodel.",
@@ -267,7 +284,7 @@ const SERVICES = [
     sections: [
       { h2: "Renovation scope without the general-contractor overhead", p: "Sal's Painting handles the finish side of small renovations: patch damaged walls after fixture swaps, repaint rooms you're updating, refresh trim when floors get replaced, and tie together spaces after minor layout changes." },
       { h2: "Typical renovation pairings", list: ["Bathroom refresh — patch, prime, paint walls and ceiling", "Kitchen update — walls and trim after backsplash or cabinet work", "Rental turnover — punch-list repair and full repaint", "Basement finish touch-up — drywall seal and paint", "Pre-listing spruce-up — interior and curb-appeal exterior"] },
-      { media: { n: 10, alt: "Renovation finish painting Rahway NJ", caption: "Renovation finish — whole-room paint after update work in Rahway area" } },
+      { media: { src: "Images/stock/reno-01.webp", alt: "Post-renovation interior finish painting", caption: "Renovation finish painting — walls and trim after an interior update", w: 824, h: 824 } },
       { note: "What Sal doesn't do:", noteText: "Plumbing, electrical, tile, and structural work stay with licensed trades. Sal coordinates timing if your GC or plumber finishes first — then comes in for surfaces." },
       { h2: "Renovation painting in Rahway, Linden, and Iselin", p: "Rental turnovers in <a href=\"linden-painter.html\">Linden</a>, kitchen refreshes in <a href=\"rahway-painter.html\">Rahway</a>, and townhome updates in <a href=\"iselin-painter.html\">Iselin</a> all end with the same need: walls that look new. Sal handles <a href=\"drywall-repair-prep.html\">patch and skim</a>, primer, and <a href=\"interior-painting.html\">interior paint</a> in one scope." },
       { h2: "One call for the finish package", p: "Instead of hiring separate patch, paint, and trim crews, Sal bundles prep and paint so lines of responsibility are clear and the final walkthrough is with one person." },
@@ -287,6 +304,84 @@ const SERVICES = [
       ["Are you available evenings and weekends?", "Yes — 7 days a week, 7 AM to 9 PM. Sal works around occupied homes and WFH schedules."],
       ["Can you match existing paint for a partial renovation?", "Sal color-matches or uses your spec when trim and walls need to tie into untouched rooms."],
       ["Do you coordinate with other contractors?", "Yes — Sal can schedule after flooring, cabinet, or electrical work is complete so surfaces aren't damaged after paint."],
+    ],
+  },
+  {
+    slug: "cabinet-painting",
+    title: "Cabinet Painting",
+    h1: "Kitchen Cabinet Painting in Middlesex County, NJ",
+    meta: "Kitchen cabinet painting in Carteret and Middlesex County — prep, prime, and enamel coats on doors and frames. Free estimates from Sal.",
+    heroSet: 3,
+    stockHero: "trim",
+    preview: "trim-doors-ceilings",
+    contentImg: 6,
+    contentStock: "Images/stock/trim-01.webp",
+    mediaAlt: "Kitchen cabinet and trim painting typical of Middlesex County homes",
+    mediaCaption: "Cabinet and trim painting uses enamel-grade coats after thorough degreasing and priming",
+    desc: "Kitchen cabinet doors, frames, and related trim — painted in place with proper degrease, sand, prime, and enamel coats.",
+    relatedCities: [["carteret-painter.html", "Carteret"], ["edison-painter.html", "Edison"], ["woodbridge-painter.html", "Woodbridge"]],
+    relatedServices: [["interior-painting.html", "Interior Painting"], ["trim-doors-ceilings.html", "Trim & Doors"], ["basic-renovations.html", "Basic Renovations"]],
+    sections: [
+      { h2: "Cabinet painting without a full kitchen remodel", p: "Many Middlesex County kitchens still have sound boxes and doors — they just look tired. Sal's Painting refinishes cabinet doors and frames with degreasing, sanding, bonding primer, and enamel-grade coats so you get a cleaner kitchen without replacing every box." },
+      { h2: "What a cabinet paint job usually includes", list: ["Degrease doors, drawers, and frames", "Light sand and bonding primer", "Enamel or cabinet-grade topcoats", "Hardware removed or masked, then reinstalled"] },
+      { media: { src: "Images/stock/trim-01.webp", alt: "Trim and cabinet-style enamel finish painting", caption: "Enamel-grade trim and cabinet finish work — stock photo of the finish type, not a named job", w: 824, h: 824 } },
+      { note: "Honest scope:", noteText: "Cabinet painting is finish work, not cabinet making. Damaged boxes, missing doors, or laminate that's peeling may need a carpenter first. Sal will say so on the walkthrough instead of coating over failing substrate." },
+      { h2: "Kitchens in Carteret, Edison, and Woodbridge", p: "Occupied kitchens in <a href=\"carteret-painter.html\">Carteret</a>, <a href=\"edison-painter.html\">Edison</a>, and <a href=\"woodbridge-painter.html\">Woodbridge</a> are painted in phases so you can keep cooking. Pair cabinet coats with <a href=\"interior-painting.html\">wall paint</a> and <a href=\"trim-doors-ceilings.html\">trim</a> when you want the whole room to match." },
+      { h2: "Prep that makes cabinet paint last", p: "Grease is the failure point. Sal degreases before sanding, then primes so the topcoat bonds. Skipping that step is why DIY cabinet jobs peel around the stove." },
+      { h2: "When cabinets are a better spend than replacement", p: "If boxes are square and doors are intact, paint is often a fraction of new cabinets. Combine with a <a href=\"basic-renovations.html\">renovation finish package</a> after backsplash or countertop work. See <a href=\"pricing.html\">price ranges</a> and the <a href=\"how-we-work.html\">process page</a>." },
+      { h2: "Color and sheen for kitchens", p: "Whites and soft neutrals are common for rental and resale kitchens; higher sheen wipes cleaner near the stove. <a href=\"color-consultation.html\">Color guidance</a> is part of the estimate — not a separate upsell meeting." },
+    ],
+    process: [
+      "<strong>Kitchen walkthrough</strong> — Door count, grease, and whether boxes stay.",
+      "<strong>Written cabinet scope</strong> — Prep, primer, coats, and hardware handling listed.",
+      "<strong>Phased work</strong> — Occupied kitchens stay usable; walkthrough before payment.",
+    ],
+    faqs: [
+      ["Do you spray or brush cabinets?", "Depends on the kitchen and access. Sal chooses the method that gets a smooth, even coat without overspray on floors and appliances."],
+      ["Can you paint cabinets while we live in the house?", "Yes. Doors can come off in batches so you keep a working kitchen. Timeline is in the quote."],
+      ["Is cabinet painting cheaper than new cabinets?", "Usually yes when boxes are sound. Replacement is better if doors are warped or laminate is failing."],
+      ["Do you paint laminate cabinets?", "Some laminates take bonding primer; some do not. Sal tests adhesion on the walkthrough and will decline if the surface won't hold paint."],
+      ["Can you match my wall color?", "Cabinets usually get a separate enamel finish. Sal can coordinate with <a href=\"interior-painting.html\">wall paint</a> so the room reads as one update."],
+      ["How long before I can use the kitchen?", "Light use after coats cure enough to handle — Sal gives a same-day plan so you are not guessing."],
+    ],
+  },
+  {
+    slug: "rental-property-painting",
+    title: "Rental Property Painting",
+    h1: "Rental Property Painting in Middlesex County, NJ",
+    meta: "Rental turnover painting in Carteret and Middlesex County — unit repaints, patch, and trim for landlords. Free quotes from Sal.",
+    heroSet: 6,
+    stockHero: "reno",
+    preview: "basic-renovations",
+    contentImg: 10,
+    contentStock: "Images/stock/reno-01.webp",
+    mediaAlt: "Rental unit interior painting and turnover finish",
+    mediaCaption: "Rental turnover painting — patch, prime, and a clean unit finish between tenants",
+    desc: "Apartment and rental-home turnovers — patch tenant damage, prime, and repaint so the unit is show-ready.",
+    relatedCities: [["linden-painter.html", "Linden"], ["elizabeth-painter.html", "Elizabeth"], ["carteret-painter.html", "Carteret"]],
+    relatedServices: [["interior-painting.html", "Interior Painting"], ["drywall-repair-prep.html", "Drywall Repair"], ["basic-renovations.html", "Basic Renovations"]],
+    sections: [
+      { h2: "Turnover painting for landlords and managers", p: "Vacant units need speed and a predictable finish — not a design meeting. Sal's Painting quotes rental turns by unit: patch from picture hooks and furniture dings, prime stains, and roll a standard white or your building palette." },
+      { h2: "Typical rental scopes", list: ["Studio, 1-bed, and 2-bed unit repaints", "Patch from tenant nails, anchors, and scuffs", "Trim and door touch-up between tenants", "Hallway and common-area refresh on small buildings"] },
+      { media: { src: "Images/stock/reno-01.webp", alt: "Interior renovation finish painting for rental turnovers", caption: "Turnover finish painting — stock photo of interior refresh work, not a named rental address", w: 824, h: 824 } },
+      { note: "Repeat accounts:", noteText: "Property owners with more than one unit in Carteret, Linden, or Elizabeth can set a standard spec (color, sheen, what's included) so later vacancies quote faster." },
+      { h2: "Carteret, Linden, and Elizabeth rentals", p: "Multifamily turns are common in <a href=\"linden-painter.html\">Linden</a>, <a href=\"elizabeth-painter.html\">Elizabeth</a>, and <a href=\"carteret-painter.html\">Carteret</a>. Sal routes those jobs with nearby <a href=\"interior-painting.html\">interior</a> work so vacant days stay short." },
+      { h2: "What Sal will not skip", p: "Stains, nicotine, and patched drywall get primer. Rolling over them to save a day is how units look tired in photos. <a href=\"drywall-repair-prep.html\">Drywall repair</a> is listed in the quote when walls need more than spackle." },
+      { h2: "Owner-occupied vs vacant scheduling", p: "Vacant units can run consecutive days. Occupied rentals use the same evenings-and-weekends window as homeowner jobs — 7 AM to 9 PM, seven days. See <a href=\"how-we-work.html\">how jobs run</a> and <a href=\"pricing.html\">ballpark pricing</a>." },
+      { h2: "Pairing turns with light renovation", p: "After a kitchen or bath update, Sal finishes walls and trim as a <a href=\"basic-renovations.html\">renovation paint package</a>. Plumbing, tile, and electrical stay with those trades." },
+    ],
+    process: [
+      "<strong>Unit photos or walkthrough</strong> — Bedrooms, damage, and your color spec.",
+      "<strong>Per-unit quote</strong> — Patch, primer, coats, and trim listed.",
+      "<strong>Vacancy-aware schedule</strong> — Finish before the next showing or lease start.",
+    ],
+    faqs: [
+      ["Do you work with property managers?", "Yes. Text the address, unit number, and photos to (727) 644-7674. Repeat specs make later vacancies faster to quote."],
+      ["Can you paint a unit in a few days?", "Many standard 1-bed turns are a short schedule when walls are in fair shape. Heavy nicotine or large patches add time — Sal says so up front."],
+      ["Do you use landlord-standard whites?", "Yes — or your building's specified color. Bring the product name if you have one."],
+      ["Are hallways included?", "Only if they are in the quote. Common areas are a separate line so unit turns stay comparable month to month."],
+      ["Do you paint occupied rentals?", "Yes, with a room-by-room plan. Vacant units are faster."],
+      ["Is there a travel fee for Elizabeth or Linden?", "No separate travel fee for towns on the service areas page. Scope and prep drive the price."],
     ],
   },
 ];
@@ -463,6 +558,7 @@ const CITIES = [
       ["Can I get a same-week estimate?", "Often yes — call (727) 644-7674 with your address and photos."],
     ],
   },
+  ...NEW_CITIES.map((c, i) => ({ ...c, heroSet: (i + 9) % 11 })),
 ];
 
 function writePage(name, html) {
@@ -472,8 +568,9 @@ function writePage(name, html) {
 
 for (const svc of SERVICES) {
   const seo = SEO.services[svc.slug];
-  const hero = HERO_GALLERY_SETS[svc.heroSet % HERO_GALLERY_SETS.length];
+  const heroImgs = STOCK_HERO[svc.stockHero] || HERO_GALLERY_SETS[svc.heroSet % HERO_GALLERY_SETS.length].map((n) => G(n));
   const content = renderSections(svc.sections);
+  const ogPath = svc.contentStock || G(svc.contentImg);
 
   const pageUrl = `${S.url}/${svc.slug}.html`;
   const schema = schemaScript(
@@ -484,19 +581,20 @@ for (const svc of SERVICES) {
       description: seo.description,
       serviceName: svc.title,
       imageNum: svc.contentImg,
+      imagePath: svc.contentStock,
       faqs: svc.faqs,
     }),
   );
 
   writePage(
     `${svc.slug}.html`,
-    `${head({ title: seo.title, desc: seo.description, keywords: seo.keywords, canonical: pageUrl, ogImage: `${S.url}/${G(svc.contentImg)}`, extraSchema: schema })}
+    `${head({ title: seo.title, desc: seo.description, keywords: seo.keywords, canonical: pageUrl, ogImage: `${S.url}/${ogPath}`, extraSchema: schema })}
 <body>
   <a class="skip-nav" href="#main-content">Skip to main content</a>
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="${esc(svc.title)}">
-      ${heroPanelsGallery(hero)}
+      ${heroPanelsFrom(heroImgs)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="eyebrow"><a href="/">Home</a> &rsaquo; Services &rsaquo; ${esc(svc.title)}</p>
@@ -519,7 +617,7 @@ for (const svc of SERVICES) {
             <p class="card-eyebrow">Get a free quote</p>
             <h2 class="card-name">Talk to Sal Today</h2>
             <p class="card-note">Fill out the form and Sal will follow up about your project.</p>
-            ${contactForm(svc.title, `${svc.title} quote - ${S.name}`)}
+            ${contactForm(svc.title, `${svc.title} quote - ${S.name}`, { page: `${svc.slug}.html` })}
           </div>
         </aside>
       </div>
@@ -543,10 +641,11 @@ const ALL_SERVICE_CHIPS = SERVICES.map((s) => [s.slug + ".html", s.title]);
 
 for (const city of CITIES) {
   const seo = SEO.cities[city.slug];
-  const hero = HERO_GALLERY_SETS[city.heroSet % HERO_GALLERY_SETS.length];
+  const photo = cityPhoto(city.slug);
+  const stockMix = STOCK_HERO[["interior", "exterior", "trim", "deck", "accent", "reno", "drywall"][city.heroSet % 7]];
+  const heroImgs = [photo, stockMix[1], stockMix[2], stockMix[0]];
   const expandedSections = renderSections(citySections(city, S, G));
-  const cityFaqs = [...city.faqs, ...(EXTRA_FAQS[city.slug] ?? [])];
-  const galleryN = CITY_GALLERY[city.slug] ?? 1;
+  const cityFaqs = [...city.faqs, ...(EXTRA_FAQS[city.slug] ?? extraFaqsFor(city.slug))];
   const nearbyLinks = city.nearby
     .map((slug) => {
       const c = CITIES.find((x) => x.slug === slug);
@@ -563,7 +662,7 @@ for (const city of CITIES) {
       title: seo.title,
       description: seo.description,
       faqs: cityFaqs,
-      imageNum: galleryN,
+      imagePath: photo,
     }),
   );
 
@@ -576,13 +675,13 @@ for (const city of CITIES) {
 
   writePage(
     `${city.slug}.html`,
-    `${head({ title: seo.title, desc: seo.description, keywords: seo.keywords, canonical: pageUrl, ogImage: `${S.url}/${G(galleryN)}`, extraSchema: schema })}
+    `${head({ title: seo.title, desc: seo.description, keywords: seo.keywords, canonical: pageUrl, ogImage: `${S.url}/${photo}`, extraSchema: schema })}
 <body>
   <a class="skip-nav" href="#main-content">Skip to main content</a>
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="${esc(city.name)} painter">
-      ${heroPanelsGallery(hero)}
+      ${heroPanelsFrom(heroImgs)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; <a href="service-areas.html">Service Areas</a> &rsaquo; ${esc(city.name)}</p>
@@ -623,12 +722,15 @@ for (const city of CITIES) {
           ${relatedChips(ALL_SERVICE_CHIPS, "All painting services")}
         </div>
         <aside class="sp-sidebar" data-reveal>
-          <div class="about-card">
-            <h3>Free ${city.name} estimate</h3>
-            <p>${S.county} painting — owner on site.</p>
-            <a class="btn btn-primary btn-full" href="tel:${S.tel}">${S.phone}</a>
-            <a class="btn btn-ghost btn-full" href="contact.html" style="margin-top:12px;">Contact form</a>
-            <p style="margin-top:14px;font-size:0.85rem;color:var(--muted);">Based in ${S.city} · Free estimates</p>
+          <div class="hero-card" aria-label="Free ${esc(city.name)} estimate">
+            <p class="card-eyebrow">Free ${esc(city.name)} estimate</p>
+            <h2 class="card-name">Talk to Sal Today</h2>
+            <p class="card-note">${S.county} painting — owner on site. Submit this form and Sal gets the request by email.</p>
+            ${contactForm("", `${city.name} quote - ${S.name}`, {
+              formId: `${city.slug}-quote-form`,
+              town: city.name,
+              page: `${city.slug}.html`,
+            })}
           </div>
         </aside>
       </div>

@@ -10,7 +10,7 @@
  * Limits: title ≤ 60 chars · meta description ≤ 150 chars
  */
 
-/** @param {string} s */
+import { CITY_SEO } from "./cities-data.mjs";
 export function seoLen(s) {
   return [...s].length;
 }
@@ -95,6 +95,22 @@ export const SEO = {
       h1: "Home Renovation Painting in Carteret, NJ",
       keywords: "renovation painting nj, rental turnover painting, kitchen paint after remodel, pre listing painting carteret, light renovation painter",
     },
+    "cabinet-painting": {
+      slug: "cabinet-painting",
+      title: `Cabinet Painting NJ | ${B}`,
+      description:
+        "Kitchen cabinet painting in Middlesex County, NJ. Prep, prime & enamel coats on doors and frames. Free estimates from Sal.",
+      h1: "Kitchen Cabinet Painting in Middlesex County, NJ",
+      keywords: "cabinet painting nj, kitchen cabinet painter carteret, cabinet refinishing middlesex county, enamel cabinet paint, kitchen update painter",
+    },
+    "rental-property-painting": {
+      slug: "rental-property-painting",
+      title: `Rental Painting NJ | ${B}`,
+      description:
+        "Rental turnover painting in Middlesex County, NJ. Fast unit repaints, patch & trim for landlords. Free quotes—call Sal.",
+      h1: "Rental Property Painting in Middlesex County, NJ",
+      keywords: "rental turnover painting nj, landlord painter carteret, apartment painting middlesex county, unit turn painting, property manager painter",
+    },
   },
 
   cities: {
@@ -170,6 +186,7 @@ export const SEO = {
       h1: "House Painter in South Amboy, NJ",
       keywords: "house painter south amboy nj, painters south amboy, waterfront exterior painting, raritan bay house painter, interior painting south amboy",
     },
+    ...CITY_SEO,
   },
 
   pages: {
@@ -220,6 +237,30 @@ export const SEO = {
         "Workmanship guarantee on interior & exterior painting in Middlesex County, NJ. Clear written scope before work—call Sal with any concerns.",
       h1: "Sal's Painting Workmanship Guarantee",
       keywords: "painting guarantee nj, house painter warranty middlesex county, workmanship guarantee painting, sal painting guarantee",
+    },
+    "how-we-work": {
+      slug: "how-we-work",
+      title: `How We Paint | ${B} NJ`,
+      description:
+        "How Sal's Painting works in Carteret, NJ—free estimate, written scope, protected floors & final walkthrough. Call Sal.",
+      h1: "How Sal's Painting Jobs Run",
+      keywords: "how house painting works nj, painting process carteret, free painting estimate process, what to expect painter middlesex",
+    },
+    faqs: {
+      slug: "faqs",
+      title: `Painting FAQs | ${B} NJ`,
+      description:
+        "FAQs on house painting in Middlesex County, NJ. Interior, exterior, cost, prep & scheduling. Answers from Sal in Carteret.",
+      h1: "House Painting FAQs — Middlesex County, NJ",
+      keywords: "house painting faq nj, painting questions middlesex county, interior painting faq, exterior painting cost questions, carteret painter faq",
+    },
+    "color-consultation": {
+      slug: "color-consultation",
+      title: `Paint Color Help NJ | ${B}`,
+      description:
+        "Paint color guidance in Middlesex County, NJ. Sheen, primer & sample advice with your estimate. Call Sal in Carteret.",
+      h1: "Paint Color Guidance in Middlesex County, NJ",
+      keywords: "paint color consultation nj, paint sheen advice carteret, color matching painter middlesex, interior paint colors nj",
     },
   },
 };

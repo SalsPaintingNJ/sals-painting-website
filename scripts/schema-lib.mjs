@@ -5,6 +5,7 @@ import { readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { S, G } from "./page-build-lib.mjs";
+import { CITY_NAV } from "./cities-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = S.url.replace(/\/$/, "");
@@ -18,17 +19,12 @@ export const IDS = {
 };
 
 export const AREA_SERVED = [
-  { "@type": "City", "name": "Carteret, NJ" },
-  { "@type": "City", "name": "Perth Amboy, NJ" },
-  { "@type": "City", "name": "Woodbridge, NJ" },
-  { "@type": "City", "name": "Rahway, NJ" },
-  { "@type": "City", "name": "Edison, NJ" },
-  { "@type": "City", "name": "Linden, NJ" },
-  { "@type": "City", "name": "Iselin, NJ" },
-  { "@type": "City", "name": "Sayreville, NJ" },
-  { "@type": "City", "name": "South Amboy, NJ" },
-  { "@type": "AdministrativeArea", "name": "Middlesex County, New Jersey" },
+  ...CITY_NAV.map(([slug, name]) => ({ "@type": "City", name: `${name}, NJ` })),
+  { "@type": "AdministrativeArea", name: "Middlesex County, New Jersey" },
+  { "@type": "AdministrativeArea", name: "Union County, New Jersey" },
 ];
+
+export const CITY_NAMES = Object.fromEntries(CITY_NAV.map(([slug, name]) => [slug, name]));
 
 export const SERVICE_TYPES = {
   "interior-painting": "Interior house painting",
@@ -38,18 +34,8 @@ export const SERVICE_TYPES = {
   "accent-walls": "Accent wall painting",
   "deck-fence-staining": "Deck and fence staining",
   "basic-renovations": "Home renovation painting",
-};
-
-export const CITY_NAMES = {
-  "carteret-painter": "Carteret",
-  "perth-amboy-painter": "Perth Amboy",
-  "woodbridge-painter": "Woodbridge",
-  "rahway-painter": "Rahway",
-  "edison-painter": "Edison",
-  "linden-painter": "Linden",
-  "iselin-painter": "Iselin",
-  "sayreville-painter": "Sayreville",
-  "south-amboy-painter": "South Amboy",
+  "cabinet-painting": "Kitchen cabinet painting",
+  "rental-property-painting": "Rental property painting",
 };
 
 const REVIEWS = JSON.parse(readFileSync(join(ROOT, "data", "google-reviews.json"), "utf8"));
@@ -320,7 +306,7 @@ export function homePageSchema({ title, description }) {
   };
   const homeFaqs = [
     ["Do you offer free estimates?", `Yes — call or text ${S.phone}, or use the contact form on this site.`],
-    ["What areas do you serve?", `Carteret, Perth Amboy, Woodbridge, Edison, Rahway, Linden, Iselin, Sayreville, South Amboy, and ${S.county}.`],
+    ["What areas do you serve?", `Carteret and nearby Middlesex and Union County towns including Woodbridge, Edison, Elizabeth, New Brunswick, and the communities listed on the service areas page.`],
     ["Do you handle drywall repair before painting?", "Yes. Patching, sanding, and priming are included when walls need prep."],
     ["Are evenings and weekends available?", "Yes — 7 days a week, 7 AM to 9 PM."],
   ];
@@ -339,18 +325,21 @@ export function homePageSchema({ title, description }) {
   ];
 }
 
-export function servicePageSchema({ slug, url, title, description, serviceName, imageNum, faqs }) {
+export function servicePageSchema({ slug, url, title, description, serviceName, imageNum, imagePath, faqs }) {
   const crumbs = [
     { name: "Home", item: `${BASE}/` },
     { name: serviceName, item: url },
   ];
   const serviceId = `${url}#service`;
+  const imageUrl = imagePath
+    ? `${BASE}/${imagePath.replace(/^\//, "")}`
+    : `${BASE}/${G(imageNum).replace(/^\//, "")}`;
   const service = serviceEntity({
     url,
     name: serviceName,
     description,
     serviceType: SERVICE_TYPES[slug] || serviceName,
-    imageUrl: `${BASE}/${G(imageNum).replace(/^\//, "")}`,
+    imageUrl,
     serviceId,
   });
   return [
@@ -362,7 +351,7 @@ export function servicePageSchema({ slug, url, title, description, serviceName, 
   ];
 }
 
-export function cityPageSchema({ slug, url, title, description, faqs, imageNum }) {
+export function cityPageSchema({ slug, url, title, description, faqs, imageNum, imagePath }) {
   const cityName = CITY_NAMES[slug] || slug;
   const crumbs = [
     { name: "Home", item: `${BASE}/` },
@@ -370,12 +359,17 @@ export function cityPageSchema({ slug, url, title, description, faqs, imageNum }
     { name: `${cityName}, NJ`, item: url },
   ];
   const serviceId = `${url}#service`;
+  const imageUrl = imagePath
+    ? `${BASE}/${imagePath.replace(/^\//, "")}`
+    : imageNum
+      ? `${BASE}/${G(imageNum).replace(/^\//, "")}`
+      : `${BASE}/Images/SalsHeroImage.webp`;
   const service = serviceEntity({
     url,
     name: `House Painter in ${cityName}, NJ`,
     description,
     serviceType: "Residential house painting",
-    imageUrl: imageNum ? `${BASE}/${G(imageNum).replace(/^\//, "")}` : `${BASE}/Images/SalsHeroImage.webp`,
+    imageUrl,
     areaServed: [
       { "@type": "City", name: `${cityName}, NJ` },
       { "@type": "AdministrativeArea", name: "Middlesex County, New Jersey" },
@@ -544,6 +538,21 @@ export function serviceAreasPageSchema({ title, description, citySlugs, faqs }) 
     webpageEntity({ url, title, description, mainEntityId: listId }),
     faqEntity(url, faqs),
   ];
+}
+
+export function extraPageSchema({ slug, title, description, crumbName, faqs }) {
+  const url = `${BASE}/${slug}.html`;
+  const crumbs = [
+    { name: "Home", item: `${BASE}/` },
+    { name: crumbName, item: url },
+  ];
+  const graph = [
+    ...baseGraph(),
+    breadcrumbEntity(url, crumbs),
+    webpageEntity({ url, title, description, mainEntityId: faqs ? `${url}#faq` : IDS.business }),
+  ];
+  if (faqs) graph.push(faqEntity(url, faqs));
+  return graph;
 }
 
 export function guaranteePageSchema({ title, description }) {

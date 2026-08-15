@@ -6,26 +6,21 @@ const SERVICE_PAGES = [
   "accent-walls",
   "deck-fence-staining",
   "basic-renovations",
+  "cabinet-painting",
+  "rental-property-painting",
 ];
 
-const AREA_PAGES = [
-  "service-areas",
-  "carteret-painter",
-  "perth-amboy-painter",
-  "woodbridge-painter",
-  "rahway-painter",
-  "edison-painter",
-  "linden-painter",
-  "iselin-painter",
-  "sayreville-painter",
-  "south-amboy-painter",
-];
+const AREA_PAGES = ["service-areas"];
+
+function isAreaPage(page) {
+  return page === "service-areas" || page.endsWith("-painter");
+}
 
 const NAV_ACTIVE_SELECTORS = {
   home: [".site-nav > a[href='/']", ".mobile-nav-links > a[href='/']"],
   about: [".site-nav > a[href='about.html']", ".mobile-nav-links a[href='about.html']"],
   gallery: [".site-nav > a[href='gallery.html']", ".mobile-nav-links a[href='gallery.html']"],
-  contact: [".site-nav > a[href='contact.html']", ".mobile-nav-links a[href='contact.html']"],
+  contact: [".site-nav > a[href='contact.html']", ".mobile-nav-links a[href='contact.html']", ".header-cta--estimate"],
   pricing: [".site-nav > a[href='pricing.html']", ".mobile-nav-links a[href='pricing.html']"],
   "interior-painting": [
     ".nav-dropdown-menu a[href='interior-painting.html']",
@@ -54,6 +49,14 @@ const NAV_ACTIVE_SELECTORS = {
   "basic-renovations": [
     ".nav-dropdown-menu a[href='basic-renovations.html']",
     ".mobile-services-sub a[href='basic-renovations.html']",
+  ],
+  "cabinet-painting": [
+    ".nav-dropdown-menu a[href='cabinet-painting.html']",
+    ".mobile-services-sub a[href='cabinet-painting.html']",
+  ],
+  "rental-property-painting": [
+    ".nav-dropdown-menu a[href='rental-property-painting.html']",
+    ".mobile-services-sub a[href='rental-property-painting.html']",
   ],
   "service-areas": [
     ".nav-dropdown-wrap--areas .nav-dropdown-menu a[href='service-areas.html']",
@@ -97,6 +100,9 @@ const NAV_ACTIVE_SELECTORS = {
     "#mobile-areas-sub a[href='south-amboy-painter.html']",
   ],
   "service-guarantee": [".footer-links a[href='service-guarantee.html']"],
+  "how-we-work": [".footer-links a[href='how-we-work.html']", ".footer-quicklinks a[href='how-we-work.html']"],
+  faqs: [".footer-links a[href='faqs.html']", ".footer-quicklinks a[href='faqs.html']"],
+  "color-consultation": [".footer-quicklinks a[href='color-consultation.html']"],
   "privacy-policy": [".footer-links a[href='privacy-policy.html']"],
   "thank-you": [],
   "404": [],
@@ -134,7 +140,14 @@ function applyHeaderAdjustments() {
   });
 
   const page = getCurrentNavPage();
-  (NAV_ACTIVE_SELECTORS[page] || []).forEach((selector) => {
+  const extraSelectors =
+    page.endsWith("-painter")
+      ? [
+          `.nav-dropdown-wrap--areas .nav-dropdown-menu a[href='${page}.html']`,
+          `#mobile-areas-sub a[href='${page}.html']`,
+        ]
+      : [];
+  [...(NAV_ACTIVE_SELECTORS[page] || []), ...extraSelectors].forEach((selector) => {
     document.querySelectorAll(selector).forEach((link) => {
       link.setAttribute("aria-current", "page");
     });
@@ -147,7 +160,7 @@ function applyHeaderAdjustments() {
     if (servicesBtn) servicesBtn.setAttribute("aria-current", "page");
   }
 
-  if (AREA_PAGES.includes(page)) {
+  if (isAreaPage(page)) {
     const areasBtn = document.querySelector(".nav-dropdown-wrap--areas .nav-dropdown-btn");
     if (areasBtn) areasBtn.setAttribute("aria-current", "page");
   }

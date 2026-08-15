@@ -1,6 +1,7 @@
 import { writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { CITY_NAV } from "./cities-data.mjs";
 import {
   S,
   G,
@@ -8,6 +9,9 @@ import {
   HERO_GALLERY_SETS,
   head,
   heroPanelsGallery,
+  heroPanelsFrom,
+  STOCK_HERO,
+  logoCoin,
   contactForm,
   faqBlock,
   contentMedia,
@@ -24,6 +28,7 @@ import {
   galleryPageSchema,
   pricingPageSchema,
   serviceAreasPageSchema,
+  extraPageSchema,
   guaranteePageSchema,
   schemaScript,
 } from "./schema-lib.mjs";
@@ -32,33 +37,23 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const P = SEO.pages;
 validateAllSeo();
 
-const CITIES = [
-  ["carteret-painter", "Carteret", "Home base — priority scheduling from Charles St."],
-  ["perth-amboy-painter", "Perth Amboy", "Waterfront and inland neighborhoods across the city."],
-  ["woodbridge-painter", "Woodbridge", "Colonia, Avenel, Fords, and all township sections."],
-  ["rahway-painter", "Rahway", "Historic downtown and suburban neighborhoods."],
-  ["edison-painter", "Edison", "Oak Tree, Clara Barton, and north Edison areas."],
-  ["linden-painter", "Linden", "Residential and rental turnover painting."],
-  ["iselin-painter", "Iselin", "Dense residential hub in Woodbridge Township."],
-  ["sayreville-painter", "Sayreville", "Parlin, Morgan, and waterfront sections."],
-  ["south-amboy-painter", "South Amboy", "Raritan Bay waterfront and downtown."],
-];
+const CITIES = CITY_NAV;
 
 const GALLERY_ITEMS = [
-  [1, "interior", "Interior room repaint — Carteret, NJ"],
-  [2, "interior", "Living room walls and trim — Middlesex County"],
-  [3, "exterior", "Exterior siding refresh — Perth Amboy area"],
-  [4, "exterior", "House exterior painting — Woodbridge Township"],
-  [5, "trim", "Trim and door painting — crisp cut-in lines"],
-  [6, "interior", "Bedroom repaint with ceiling — Edison area"],
-  [7, "deck", "Deck staining project — Central NJ"],
-  [8, "interior", "Kitchen and hallway repaint"],
-  [9, "exterior", "Exterior trim and shutter painting"],
-  [10, "renovation", "Renovation finish paint — Rahway"],
-  [11, "interior", "Accent wall and trim detail"],
-  [12, "exterior", "Fence staining — Carteret area"],
-  [13, "interior", "Whole-room interior transformation"],
-  [14, "deck", "Outdoor wood staining and protection"],
+  [1, "interior", "Bathroom floor painting"],
+  [2, "interior", "Interior painting project"],
+  [3, "exterior", "Exterior house painting"],
+  [4, "exterior", "House exterior paint and trim"],
+  [5, "renovation", "Bathroom renovation finish"],
+  [6, "trim", "Staircase trim and painted finish"],
+  [7, "trim", "Dining room walls and chair rail"],
+  [8, "interior", "Interior room painting"],
+  [9, "interior", "Accent wall interior painting"],
+  [10, "renovation", "Renovation finish painting"],
+  [11, "deck", "Deck staining before and after"],
+  [12, "deck", "Deck staining before and after"],
+  [13, "deck", "Deck stair staining before and after"],
+  [14, "deck", "Deck cleaning and staining"],
 ];
 
 writeFileSync(
@@ -69,7 +64,7 @@ writeFileSync(
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="About Sal">
-      ${heroPanelsGallery(HERO_GALLERY_SETS[9])}
+      ${heroPanelsFrom(STOCK_HERO.interior)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; About</p>
@@ -107,6 +102,8 @@ writeFileSync(
             <li><a href="accent-walls.html">Accent wall painting</a> — bold feature walls done right</li>
             <li><a href="deck-fence-staining.html">Deck and fence staining</a> — outdoor wood protection</li>
             <li><a href="basic-renovations.html">Basic renovation finish</a> — paint after light updates</li>
+            <li><a href="cabinet-painting.html">Cabinet painting</a> — kitchen doors and frames</li>
+            <li><a href="rental-property-painting.html">Rental property painting</a> — unit turns for landlords</li>
           </ul>
           <h2>What makes Sal different from franchise painters</h2>
           <p>No call center, no surprise crew swap mid-job, no vague per-day pricing. Sal answers ${S.phone}, walks your ${S.county} home, and paints the project. That direct model is why referrals drive most of the business — homeowners who want one accountable contact from quote to cleanup.</p>
@@ -145,7 +142,7 @@ writeFileSync(
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="Contact">
-      ${heroPanelsGallery(HERO_GALLERY_SETS[10])}
+      ${heroPanelsFrom(STOCK_HERO.exterior)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; Contact</p>
@@ -160,7 +157,7 @@ writeFileSync(
             <p class="eyebrow">Estimate request</p>
             <h2>Send your project details</h2>
             <p style="color:var(--muted);margin-bottom:1.25rem;">Include your town, rooms or surfaces, and whether you have photos — Sal can often narrow scope before the walkthrough.</p>
-            ${contactForm("", `Contact form - ${S.name}`)}
+            ${contactForm("", `Contact form - ${S.name}`, { page: "contact.html" })}
           </div>
           <div class="contact-direct-cards" data-reveal>
             <a class="contact-direct-card" href="tel:${S.tel}"><strong>Call or Text</strong><span>${S.phone}</span></a>
@@ -233,7 +230,7 @@ writeFileSync(
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="Gallery">
-      ${heroPanelsGallery(HERO_GALLERY_SETS[3])}
+      ${heroPanelsFrom(["Images/stock/exterior-01.webp", "Images/stock/deck-01.webp", "Images/stock/trim-04.webp", "Images/stock/interior-02.webp"])}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; Our Work</p>
@@ -273,7 +270,7 @@ writeFileSync(
         </div>
       </div>
     </section>
-    <section class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.30">
+    <section class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.14">
       <div class="container contact-inner" data-reveal>
         <p class="eyebrow">Like what you see?</p>
         <h2>Get a free estimate for your project.</h2>
@@ -292,7 +289,7 @@ writeFileSync(
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="Pricing">
-      ${heroPanelsGallery(HERO_GALLERY_SETS[5])}
+      ${heroPanelsFrom(STOCK_HERO.interior)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; Pricing</p>
@@ -363,7 +360,7 @@ writeFileSync(
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="Service areas">
-      ${heroPanelsGallery(HERO_GALLERY_SETS[8])}
+      ${heroPanelsFrom(STOCK_HERO.exterior)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; Service Areas</p>
@@ -385,18 +382,10 @@ writeFileSync(
           <h2>Middlesex County towns — local painter pages</h2>
           <p>Each link below goes to a dedicated page with neighborhoods, typical home styles, popular services, and FAQs for that town.</p>
           <ul class="about-list">
-            <li><a href="carteret-painter.html">Carteret, NJ</a> — Sal's home base on Charles St; interior, exterior, deck, and renovation work with priority local scheduling.</li>
-            <li><a href="perth-amboy-painter.html">Perth Amboy, NJ</a> — Waterfront and inland homes; humidity-aware exterior prep and apartment turnovers.</li>
-            <li><a href="woodbridge-painter.html">Woodbridge Township, NJ</a> — Colonia splits, Avenel townhomes, Fords ranches; vinyl siding and tall foyer interiors.</li>
-            <li><a href="edison-painter.html">Edison, NJ</a> — Oak Tree colonials, Clara Barton ranches, home office accent walls, pre-listing refreshes.</li>
-            <li><a href="rahway-painter.html">Rahway, NJ</a> — Historic downtown plaster and trim; suburban vinyl toward the Linden border.</li>
-            <li><a href="linden-painter.html">Linden, NJ</a> — Rental turnovers, aluminum siding exteriors, multifamily hallways.</li>
-            <li><a href="iselin-painter.html">Iselin, NJ</a> — Woodbridge Township section near Metropark; townhomes and Oak Tree Road corridor.</li>
-            <li><a href="sayreville-painter.html">Sayreville, NJ</a> — Parlin splits, Morgan waterfront humidity, backyard deck staining.</li>
-            <li><a href="south-amboy-painter.html">South Amboy, NJ</a> — Raritan Bay salt air on trim; downtown rentals and station-area townhomes.</li>
+            ${CITIES.map(([slug, name, desc]) => `<li><a href="${slug}.html">${name}, NJ</a> — ${desc}</li>`).join("\n            ")}
           </ul>
           <h2>Painting services available in every town</h2>
-          <p><a href="interior-painting.html">Interior house painting</a> · <a href="exterior-painting.html">Exterior painting</a> · <a href="drywall-repair-prep.html">Drywall repair</a> · <a href="trim-doors-ceilings.html">Trim and ceilings</a> · <a href="accent-walls.html">Accent walls</a> · <a href="deck-fence-staining.html">Deck staining</a> · <a href="basic-renovations.html">Basic renovations</a></p>
+          <p><a href="interior-painting.html">Interior house painting</a> · <a href="exterior-painting.html">Exterior painting</a> · <a href="drywall-repair-prep.html">Drywall repair</a> · <a href="trim-doors-ceilings.html">Trim and ceilings</a> · <a href="accent-walls.html">Accent walls</a> · <a href="deck-fence-staining.html">Deck staining</a> · <a href="basic-renovations.html">Basic renovations</a> · <a href="cabinet-painting.html">Cabinet painting</a> · <a href="rental-property-painting.html">Rental painting</a></p>
           <h2>Not listed? You may still be in range</h2>
           <p>Sal serves homeowners within roughly 25 miles of Carteret across ${S.county} and nearby Union County border communities. Call <a href="tel:${S.tel}">${S.phone}</a> with your town — you'll get a straight yes or no. <a href="pricing.html">Pricing ballparks</a> · <a href="gallery.html">Project gallery</a> · <a href="contact.html">Contact form</a>.</p>
         </div>
@@ -431,7 +420,7 @@ writeFileSync(
   <div id="site-header-include"></div>
   <main id="main-content">
     <section class="sp-hero sp-hero--panels hero" aria-label="Service guarantee">
-      ${heroPanelsGallery(HERO_GALLERY_SETS[7])}
+      ${heroPanelsFrom(STOCK_HERO.accent)}
       <div class="sp-hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; Service Guarantee</p>
@@ -472,6 +461,184 @@ writeFileSync(
       </div>
     </section>
     ${contactParallax("Ready to book?", "Get a free estimate with clear scope upfront.")}
+  </main>
+${foot()}`,
+);
+
+const HOW_FAQS = [
+  ["Do I need to be home for the estimate?", "A walkthrough is best for larger jobs. Photo quotes work for a single room or small trim scope — Sal will say if he still needs to see it in person."],
+  ["How do I prepare the house?", "Sal covers floors and shifts furniture. Clear small valuables and pet areas. You do not need to empty every room unless the quote says so."],
+  ["When do I pay?", "Terms are in the written quote. Final walkthrough happens before last payment so punch-list items are visible, not after you pay."],
+  ["What if it rains during an exterior job?", "Sal watches the forecast and pauses when paint cannot cure. Exterior schedules flex around NJ weather."],
+  ["Can you work evenings?", "Yes — 7 AM to 9 PM, seven days. Occupied homes and WFH schedules are normal."],
+  ["Who shows up on the job?", "Sal. Owner-operated from Carteret — the same person who quoted the work."],
+];
+
+writeFileSync(
+  join(ROOT, "how-we-work.html"),
+  `${head({ title: P["how-we-work"].title, desc: P["how-we-work"].description, keywords: P["how-we-work"].keywords, canonical: `${S.url}/how-we-work.html`, extraSchema: schemaScript(extraPageSchema({ slug: "how-we-work", title: P["how-we-work"].title, description: P["how-we-work"].description, crumbName: "How We Work", faqs: HOW_FAQS })) })}
+<body>
+  <a class="skip-nav" href="#main-content">Skip to main content</a>
+  <div id="site-header-include"></div>
+  <main id="main-content">
+    <section class="sp-hero sp-hero--panels hero" aria-label="How we work">
+      ${heroPanelsFrom(STOCK_HERO.interior)}
+      <div class="sp-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; How We Work</p>
+        <h1>${P["how-we-work"].h1}</h1>
+        <p>Free estimate, written scope, protected floors, and a walkthrough before you pay — the same process on every Middlesex County job.</p>
+      </div>
+    </section>
+    <section class="section-shell">
+      <div class="container sp-layout">
+        <div class="sp-content" data-reveal>
+          <h2>What happens after you call</h2>
+          <p>You reach Sal at ${S.phone} — not a dispatch desk. Share your town, rooms or elevations, and photos if you have them. Estimates are free. Smaller scopes can start from photos; larger interiors and exteriors get a walkthrough at 54 Charles St routing from ${S.city}.</p>
+          ${processStrip(["<strong>Call, text, or form</strong> — Town, rooms, and timing.", "<strong>Walkthrough or photos</strong> — Prep listed before the price.", "<strong>Job and walkthrough</strong> — Same contact from start to cleanup."], "Three steps, one person")}
+          ${contentMedia("Images/stock/interior-02.webp", "Interior painting prep and protected floors", "Floors covered and rooms prepped before color goes up — typical of Sal's process", { w: 824, h: 824 })}
+          <h2>What the written quote includes</h2>
+          <p>Surface list, prep (patch, prime, scrape), coat count, and what's out of scope. You will not get a vague per-day number with no task list. See <a href="pricing.html">ballpark ranges</a> and the <a href="service-guarantee.html">workmanship guarantee</a>.</p>
+          <h2>On the job</h2>
+          <ul class="about-list">
+            <li>Floors protected; furniture shifted or covered</li>
+            <li>Occupied homes painted room-by-room when needed</li>
+            <li>Exteriors scheduled around NJ weather windows</li>
+            <li>Evenings and weekends available 7 AM–9 PM</li>
+          </ul>
+          <h2>After the last coat</h2>
+          <p>Sal walks the job with you before final payment. Punch-list items get corrected. That is the same person who answered the first call. Browse <a href="gallery.html">project photos</a> or start with the <a href="contact.html">contact form</a>.</p>
+          ${relatedChips([["contact.html", "Get a Quote"], ["pricing.html", "Pricing"], ["service-guarantee.html", "Guarantee"], ["faqs.html", "FAQs"]], "Next steps")}
+        </div>
+        <aside class="sp-sidebar" data-reveal>
+          <div class="hero-card" aria-label="Get a free quote">
+            <p class="card-eyebrow">Start here</p>
+            <h2 class="card-name">Talk to Sal Today</h2>
+            ${contactForm("", "How we work — quote request", { page: "how-we-work.html" })}
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section-shell faq-section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Process FAQ</p>
+          <h2>Questions about how jobs run</h2>
+        </div>
+        <div class="faq-list">${faqBlock(HOW_FAQS, "how")}</div>
+      </div>
+    </section>
+    ${contactParallax("Ready for a walkthrough?", "Call Sal — free estimates in Middlesex County.")}
+  </main>
+${foot()}`,
+);
+
+const COLOR_FAQS = [
+  ["Do you charge extra for color advice?", "No separate consultation fee. Color, sheen, and primer needs are part of the estimate."],
+  ["Can you match an existing color?", "Yes — bring a chip, a can lid, or a wall Sal can sample from."],
+  ["What sheen should I use?", "Eggshell or satin for most walls; semi-gloss for trim, doors, and kitchens that need wipe-down."],
+  ["Do I pick colors before you arrive?", "Helpful but not required. Sal can discuss options on the walkthrough and confirm before ordering."],
+  ["Will a dark color cost more?", "It can — extra primer coats to cover. That shows on the quote, not as a surprise add-on."],
+  ["Can you help with HOA or landlord colors?", "Yes. Bring the approved list or building spec."],
+];
+
+writeFileSync(
+  join(ROOT, "color-consultation.html"),
+  `${head({ title: P["color-consultation"].title, desc: P["color-consultation"].description, keywords: P["color-consultation"].keywords, canonical: `${S.url}/color-consultation.html`, extraSchema: schemaScript(extraPageSchema({ slug: "color-consultation", title: P["color-consultation"].title, description: P["color-consultation"].description, crumbName: "Color Guidance", faqs: COLOR_FAQS })) })}
+<body>
+  <a class="skip-nav" href="#main-content">Skip to main content</a>
+  <div id="site-header-include"></div>
+  <main id="main-content">
+    <section class="sp-hero sp-hero--panels hero" aria-label="Paint color guidance">
+      ${heroPanelsFrom(STOCK_HERO.accent)}
+      <div class="sp-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; Color Guidance</p>
+        <h1>${P["color-consultation"].h1}</h1>
+        <p>Sheen, primer, and sample advice come with your free estimate — not a separate designer meeting.</p>
+      </div>
+    </section>
+    <section class="section-shell">
+      <div class="container sp-layout">
+        <div class="sp-content" data-reveal>
+          <h2>Color help without the upsell</h2>
+          <p>Sal is a painter, not an interior designer. What you get is practical: which sheen wipes clean in a kitchen, when a dark wall needs extra primer, and how to keep trim consistent with <a href="interior-painting.html">interior painting</a> or an <a href="accent-walls.html">accent wall</a>.</p>
+          ${contentMedia("Images/stock/accent-01.webp", "Accent wall and interior paint color", "Accent and interior color work — stock photo of the finish type, not a named job", { w: 824, h: 824 })}
+          <h2>What Sal helps you decide</h2>
+          <ul class="about-list">
+            <li>Wall vs trim vs ceiling sheen</li>
+            <li>Primer when going dark-to-light or covering stains</li>
+            <li>Accent walls that stay crisp at the edges</li>
+            <li>Landlord, HOA, or resale-safe neutrals</li>
+          </ul>
+          <h2>Samples and matching</h2>
+          <p>Bring a chip, a leftover can, or photos of adjoining rooms. Sal color-matches when you need new coats to meet existing trim. Cabinet enamel is a different product than wall latex — see <a href="cabinet-painting.html">cabinet painting</a> if the kitchen is part of the update.</p>
+          <h2>When to decide</h2>
+          <p>Colors lock in before materials are ordered. Changing after approval can mean extra primer and time. Process details live on <a href="how-we-work.html">how we work</a>; pricing ballparks on the <a href="pricing.html">pricing page</a>.</p>
+          ${relatedChips([["accent-walls.html", "Accent Walls"], ["interior-painting.html", "Interior Painting"], ["cabinet-painting.html", "Cabinets"], ["contact.html", "Contact"]], "Related")}
+        </div>
+        <aside class="sp-sidebar" data-reveal>
+          <div class="hero-card" aria-label="Get a free quote">
+            <p class="card-eyebrow">Get a free quote</p>
+            <h2 class="card-name">Talk to Sal Today</h2>
+            ${contactForm("Accent Walls", "Color guidance — quote request", { page: "color-consultation.html" })}
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section-shell faq-section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Color FAQ</p>
+          <h2>Common color questions</h2>
+        </div>
+        <div class="faq-list">${faqBlock(COLOR_FAQS, "color")}</div>
+      </div>
+    </section>
+    ${contactParallax("Bring a chip or a photo", "Sal will confirm sheen and primer on the estimate.")}
+  </main>
+${foot()}`,
+);
+
+const SITE_FAQS = [
+  ["What areas do you serve?", "Carteret and nearby Middlesex and Union County towns within roughly 25 miles. See the service areas page for the full city list."],
+  ["Are estimates free?", "Yes — walkthroughs and photo quotes for smaller scopes. No obligation."],
+  ["Do you paint interiors and exteriors?", "Yes. Interior, exterior, drywall prep, trim, decks, cabinets, and rental turns."],
+  ["How much does a room cost?", "Single rooms often start around $350–$800 depending on size, height, and prep. See the pricing page for ballparks."],
+  ["Are you licensed and insured?", "Sal operates as a residential painting contractor from Carteret. Ask on the call if you need a certificate for a property manager."],
+  ["When can you start?", "Estimates often within a few days. Job start depends on scope and season — exteriors follow weather."],
+  ["Do you move furniture?", "Yes. Furniture is shifted and covered; floors are protected."],
+  ["What payment methods do you take?", "Confirm on the quote. Final walkthrough happens before last payment."],
+];
+
+writeFileSync(
+  join(ROOT, "faqs.html"),
+  `${head({ title: P.faqs.title, desc: P.faqs.description, keywords: P.faqs.keywords, canonical: `${S.url}/faqs.html`, extraSchema: schemaScript(extraPageSchema({ slug: "faqs", title: P.faqs.title, description: P.faqs.description, crumbName: "FAQs", faqs: SITE_FAQS })) })}
+<body>
+  <a class="skip-nav" href="#main-content">Skip to main content</a>
+  <div id="site-header-include"></div>
+  <main id="main-content">
+    <section class="sp-hero sp-hero--panels hero" aria-label="Painting FAQs">
+      ${heroPanelsFrom(STOCK_HERO.exterior)}
+      <div class="sp-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; FAQs</p>
+        <h1>${P.faqs.h1}</h1>
+        <p>Straight answers on cost, prep, scheduling, and where Sal paints from Carteret.</p>
+      </div>
+    </section>
+    <section class="section-shell">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Common questions</p>
+          <h2>House painting in Middlesex County</h2>
+        </div>
+        <div class="faq-list">${faqBlock(SITE_FAQS, "site")}</div>
+        <p style="margin-top:2rem;">Service-specific questions live on each service page — <a href="interior-painting.html">interior</a>, <a href="exterior-painting.html">exterior</a>, <a href="cabinet-painting.html">cabinets</a>, and <a href="rental-property-painting.html">rentals</a>. Process details: <a href="how-we-work.html">how we work</a>.</p>
+        ${relatedChips([["how-we-work.html", "How We Work"], ["pricing.html", "Pricing"], ["service-areas.html", "Service Areas"], ["contact.html", "Contact"]], "Helpful pages")}
+      </div>
+    </section>
+    ${contactParallax("Still have a question?", "Call or text Sal — you'll get a direct answer.")}
   </main>
 ${foot()}`,
 );
@@ -550,6 +717,12 @@ const urls = [
   "accent-walls.html",
   "deck-fence-staining.html",
   "basic-renovations.html",
+  "cabinet-painting.html",
+  "rental-property-painting.html",
+  "how-we-work.html",
+  "color-consultation.html",
+  "faqs.html",
+  "privacy-policy.html",
   ...CITIES.map(([s]) => `${s}.html`),
 ];
 
@@ -562,3 +735,259 @@ ${urls.map((u) => `  <url><loc>${S.url}/${u}</loc><changefreq>monthly</changefre
 );
 
 console.log("Wrote remaining pages + sitemap");
+
+writeFileSync(
+  join(ROOT, "llms.txt"),
+  `# Sal's Painting & Basic Renovations
+> Residential painting contractor serving Carteret, NJ and Middlesex County. Interior painting, exterior painting, drywall repair, deck staining, trim and door painting, accent walls, cabinet painting, rental turnovers, and basic renovations. Available 7 days a week, 7AM–9PM. Free estimates.
+
+## Contact
+- Website: https://salspaintingrenovation.com/
+- Phone: +1-727-644-7674
+- Text: +1-727-644-7674
+- Email: sal@salspaintingrenovation.com
+- Address: 54 Charles St, Carteret, NJ 07008
+- Service Area: Middlesex County and nearby Union County, NJ (roughly 25-mile radius from Carteret)
+- Hours: Monday–Sunday 7AM–9PM
+
+## Business Details
+- Legal Name: Sal's Painting & Basic Renovations
+- State: New Jersey
+- Specialization: Residential painting contractor
+- Google Rating: 5.0 stars (14 reviews)
+- Founded: 2015
+- Google Business Profile: https://share.google/WfeqOL0v1ni1DC3Mh
+- Facebook: https://www.facebook.com/SalsPaintingNJ
+
+## Services
+- Interior Painting: https://salspaintingrenovation.com/interior-painting.html
+- Exterior Painting: https://salspaintingrenovation.com/exterior-painting.html
+- Drywall Repair and Prep: https://salspaintingrenovation.com/drywall-repair-prep.html
+- Trim, Doors, and Ceilings: https://salspaintingrenovation.com/trim-doors-ceilings.html
+- Accent Wall Painting: https://salspaintingrenovation.com/accent-walls.html
+- Deck and Fence Staining: https://salspaintingrenovation.com/deck-fence-staining.html
+- Basic Renovations: https://salspaintingrenovation.com/basic-renovations.html
+- Cabinet Painting: https://salspaintingrenovation.com/cabinet-painting.html
+- Rental Property Painting: https://salspaintingrenovation.com/rental-property-painting.html
+
+## Key Pages
+- Homepage: https://salspaintingrenovation.com/
+- About Sal: https://salspaintingrenovation.com/about.html
+- Gallery: https://salspaintingrenovation.com/gallery.html
+- Pricing Guide: https://salspaintingrenovation.com/pricing.html
+- Service Areas Hub: https://salspaintingrenovation.com/service-areas.html
+- Service Guarantee: https://salspaintingrenovation.com/service-guarantee.html
+- How We Work: https://salspaintingrenovation.com/how-we-work.html
+- Color Guidance: https://salspaintingrenovation.com/color-consultation.html
+- FAQs: https://salspaintingrenovation.com/faqs.html
+- Contact: https://salspaintingrenovation.com/contact.html
+
+## Service Area Town Pages
+${CITIES.map(([slug, name]) => `- ${name}: https://salspaintingrenovation.com/${slug}.html`).join("\n")}
+`,
+);
+
+console.log("Wrote llms.txt");
+
+const cityNavLinks = CITIES.map(([slug, name]) => `          <a href="${slug}.html" role="menuitem">${name}</a>`).join("\n");
+const cityMobileLinks = CITIES.map(([slug, name]) => `      <a href="${slug}.html">${name}</a>`).join("\n");
+const cityFooterLinks = CITIES.map(([slug, name]) => `        <a href="${slug}.html">${name}</a>`).join("\n");
+
+writeFileSync(
+  join(ROOT, "header.html"),
+  `<header class="site-header" id="top">
+  <div class="container header-inner">
+    <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="brand" href="/" aria-label="Sal's Painting &amp; Basic Renovations home">
+      ${logoCoin({ sizeClass: "sp-logo-coin--header", alt: "Sal's Painting logo" })}
+      <span class="brand-lockup">
+        <span class="brand-name">Sal's Painting</span>
+        <span class="brand-tagline">Carteret, NJ House Painter</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <div class="nav-dropdown-wrap">
+        <button class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+          Services
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="interior-painting.html" role="menuitem">Interior Painting</a>
+          <a href="exterior-painting.html" role="menuitem">Exterior Painting</a>
+          <a href="drywall-repair-prep.html" role="menuitem">Drywall Repair &amp; Prep</a>
+          <a href="trim-doors-ceilings.html" role="menuitem">Trim, Doors &amp; Ceilings</a>
+          <a href="accent-walls.html" role="menuitem">Accent Walls</a>
+          <a href="deck-fence-staining.html" role="menuitem">Deck &amp; Fence Staining</a>
+          <a href="basic-renovations.html" role="menuitem">Basic Renovations</a>
+          <a href="cabinet-painting.html" role="menuitem">Cabinet Painting</a>
+          <a href="rental-property-painting.html" role="menuitem">Rental Painting</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Our Work</a>
+      <div class="nav-dropdown-wrap nav-dropdown-wrap--areas">
+        <button class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+          Service Areas
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="service-areas.html" role="menuitem">All Service Areas</a>
+${cityNavLinks}
+        </div>
+      </div>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta header-cta--estimate" href="contact.html">
+        <span class="header-cta-estimate-full">Free Estimate</span>
+        <span class="header-cta-estimate-short">Estimate</span>
+      </a>
+      <a class="header-cta header-cta--call" href="tel:7276447674" aria-label="Call or text (727) 644-7674">
+        <span class="header-cta-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="header-cta-text">
+          <span class="header-cta-label">Call or Text</span>
+          <span class="header-cta-number">(727) 644-7674</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <div class="mobile-nav-header">
+    ${logoCoin({ sizeClass: "sp-logo-coin--menu", alt: "Sal's Painting logo" })}
+    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close navigation menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="/">Home</a>
+    <button class="mobile-services-toggle" id="mobile-services-toggle" aria-expanded="false">
+      Services
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="mobile-services-sub" id="mobile-services-sub">
+      <a href="interior-painting.html">Interior Painting</a>
+      <a href="exterior-painting.html">Exterior Painting</a>
+      <a href="drywall-repair-prep.html">Drywall Repair &amp; Prep</a>
+      <a href="trim-doors-ceilings.html">Trim, Doors &amp; Ceilings</a>
+      <a href="accent-walls.html">Accent Walls</a>
+      <a href="deck-fence-staining.html">Deck &amp; Fence Staining</a>
+      <a href="basic-renovations.html">Basic Renovations</a>
+      <a href="cabinet-painting.html">Cabinet Painting</a>
+      <a href="rental-property-painting.html">Rental Painting</a>
+    </div>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Our Work</a>
+    <button class="mobile-services-toggle" id="mobile-areas-toggle" aria-expanded="false">
+      Service Areas
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="mobile-services-sub" id="mobile-areas-sub">
+      <a href="service-areas.html">All Service Areas</a>
+${cityMobileLinks}
+    </div>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="mobile-nav-social">
+    <p class="mobile-nav-social-label">Follow Us</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/SalsPaintingNJ" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://share.google/WfeqOL0v1ni1DC3Mh" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></a>
+    </div>
+  </div>
+</nav>
+`,
+);
+
+writeFileSync(
+  join(ROOT, "footer.html"),
+  `<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-row">
+        <a class="footer-brand-link" href="/" aria-label="Sal's Painting home">
+          ${logoCoin({ sizeClass: "sp-logo-coin--footer", alt: "" })}
+        </a>
+        <div class="footer-info">
+          <p><strong>Sal's Painting &amp; Basic Renovations</strong></p>
+          <p class="footer-contact-line">
+            <span class="footer-owner">Sal</span>
+            <span class="footer-contact-sep" aria-hidden="true">&nbsp;-&nbsp;</span>
+            <a class="footer-phone" href="tel:7276447674">(727) 644-7674</a>
+          </p>
+          <p><a href="mailto:sal@salspaintingrenovation.com">sal@salspaintingrenovation.com</a></p>
+          <p class="footer-base">54 Charles St, Carteret, NJ 07008</p>
+        </div>
+      </div>
+      <div class="footer-social">
+        <div class="social-icons">
+          <a href="https://www.facebook.com/SalsPaintingNJ" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://share.google/WfeqOL0v1ni1DC3Mh" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></a>
+        </div>
+      </div>
+      <p class="footer-statement">Residential interior and exterior painting, drywall repair, trim work, deck staining, and basic renovations across Carteret, Middlesex County, and nearby Union County towns. Sal handles every estimate and project personally — available 7 days a week.</p>
+    </div>
+
+    <nav class="footer-service-areas" aria-label="Service areas">
+      <h4 class="footer-quicklinks-title">Service Areas</h4>
+      <p class="footer-service-areas-lead">Carteret &amp; surrounding towns across Middlesex and Union County, NJ.</p>
+      <div class="footer-quicklinks-grid">
+        <a href="service-areas.html">All Areas</a>
+${cityFooterLinks}
+      </div>
+    </nav>
+
+    <nav class="footer-quicklinks" aria-label="Quick links">
+      <h4 class="footer-quicklinks-title">Quick Links</h4>
+      <div class="footer-quicklinks-grid">
+        <a href="/">Home</a>
+        <a href="about.html">About</a>
+        <a href="interior-painting.html">Interior Painting</a>
+        <a href="exterior-painting.html">Exterior Painting</a>
+        <a href="drywall-repair-prep.html">Drywall Repair</a>
+        <a href="trim-doors-ceilings.html">Trim &amp; Doors</a>
+        <a href="accent-walls.html">Accent Walls</a>
+        <a href="deck-fence-staining.html">Deck Staining</a>
+        <a href="basic-renovations.html">Renovations</a>
+        <a href="cabinet-painting.html">Cabinet Painting</a>
+        <a href="rental-property-painting.html">Rental Painting</a>
+        <a href="how-we-work.html">How We Work</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="gallery.html">Our Work</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-copy-bar">
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="gallery.html">Our Work</a>
+      <a href="service-areas.html">Service Areas</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="service-guarantee.html">Service Guarantee</a>
+      <a href="how-we-work.html">How We Work</a>
+      <a href="faqs.html">FAQs</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="llms.txt">llms.txt</a>
+    </nav>
+    <p class="footer-copy">&copy; <span id="current-year"></span> Sal's Painting &amp; Basic Renovations. All rights reserved. &nbsp;&middot;&nbsp; <a href="https://knightlogics.com" rel="noopener noreferrer">Site by Knight Logics</a></p>
+  </div>
+</footer>
+`,
+);
+
+console.log("Wrote header.html and footer.html");
+

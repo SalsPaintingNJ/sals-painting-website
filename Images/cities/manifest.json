@@ -1,0 +1,321 @@
+[
+  {
+    "slug": "carteret",
+    "ok": true,
+    "source": "wikipedia:Carteret, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Carteret_Waterfront.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 50850,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "perth-amboy",
+    "ok": true,
+    "source": "wikipedia:Perth Amboy, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/CourtHousePoliceHQPerthAmboy.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 122496,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "woodbridge",
+    "ok": true,
+    "source": "wikipedia:Woodbridge Township, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/2021-05-25_17_05_16_View_north_along_Interstate_95_%28New_Jersey_Turnpike%29_from_the_overpass_for_Middlesex_County_Route_514_%28Main_Street%29_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 113582,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "rahway",
+    "ok": true,
+    "source": "wikipedia:Rahway, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/MerchantsAndDrovers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 195532,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "edison",
+    "ok": true,
+    "source": "wikipedia:Edison, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/TheEdisonTower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 21326,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "linden",
+    "ok": true,
+    "source": "wikipedia:Linden, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Magnaplate_HQ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 150728,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "iselin",
+    "ok": true,
+    "source": "wikipedia:Iselin, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Middlesex_County_New_Jersey_Incorporated_and_Unincorporated_areas_Iselin_Highlighted.svg/960px-Middlesex_County_New_Jersey_Incorporated_and_Unincorporated_areas_Iselin_Highlighted.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 43166,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "sayreville",
+    "ok": true,
+    "source": "wikipedia:Sayreville, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Sayreville%2C_NJ_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 147730,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "south-amboy",
+    "ok": true,
+    "source": "wikipedia:South Amboy, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Downtown_South_Amboy%2C_NJ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 115244,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "avenel",
+    "ok": true,
+    "source": "wikipedia:Avenel, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Avenel_Station_heading_northbound_towards_Rahway.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 147374,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "port-reading",
+    "ok": true,
+    "source": "wikipedia:Port Reading, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Middlesex_CR_611_nb_in_Port_Reading%2C_NJ%2C_Dec._2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 214280,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "sewaren",
+    "ok": true,
+    "source": "wikipedia:Sewaren, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Middlesex_CR_611_nb_in_Sewaren%2C_NJ%2C_Dec._2024.jpg/3840px-Middlesex_CR_611_nb_in_Sewaren%2C_NJ%2C_Dec._2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 165372,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "fords",
+    "ok": true,
+    "source": "wikipedia:Fords, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Middlesex_County_New_Jersey_Incorporated_and_Unincorporated_areas_Fords_Highlighted.svg/960px-Middlesex_County_New_Jersey_Incorporated_and_Unincorporated_areas_Fords_Highlighted.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 43176,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "keasbey",
+    "ok": true,
+    "source": "wikipedia:Keasbey, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Anthony_Quinton_Keasbey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 25664,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "colonia",
+    "ok": true,
+    "source": "wikipedia:Colonia, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Middlesex_County_New_Jersey_Incorporated_and_Unincorporated_areas_Colonia_Highlighted.svg/960px-Middlesex_County_New_Jersey_Incorporated_and_Unincorporated_areas_Colonia_Highlighted.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 43136,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "clark",
+    "ok": true,
+    "source": "wikipedia:Clark, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Clark%2C_NJ_police_department_and_municipal_court%2C_Oct._2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 122578,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "elizabeth",
+    "ok": true,
+    "source": "wikipedia:Elizabeth, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Skyline_of_Elizabeth%2C_New_Jersey_%28cropped%29.jpg/3840px-Skyline_of_Elizabeth%2C_New_Jersey_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 310502,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "metuchen",
+    "ok": true,
+    "source": "wikipedia:Metuchen, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Metuchen1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 145022,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "roselle",
+    "ok": true,
+    "source": "wikipedia:Roselle, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/2025-08-08_18_29_52_UTC_View_of_Roselle_%28center%29_and_surrounding_communities_in_Union_County%2C_New_Jersey_from_a_plane_departing_Newark_Liberty_International_Airport.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 343412,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "cranford",
+    "ok": true,
+    "source": "wikipedia:Cranford, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/DROESCHERS_MILL%2C_CRANFORD%2C_UNION_COUNTY.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 274152,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "roselle-park",
+    "ok": true,
+    "source": "wikipedia:Roselle Park, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Roselle_Park_Station.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 84800,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "union",
+    "ok": true,
+    "source": "wikipedia:Union Township, Union County, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Union_NJ_Municipal_Building_July_2024.jpeg/3840px-Union_NJ_Municipal_Building_July_2024.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 158116,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "kenilworth",
+    "ok": true,
+    "source": "wikipedia:Kenilworth, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Kenilworth_Municipal_Building.jpg/3840px-Kenilworth_Municipal_Building.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 186080,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "south-plainfield",
+    "ok": true,
+    "source": "wikipedia:South Plainfield, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Cedar_Brook_Park_Lake%2C_NJ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 380068,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "new-brunswick",
+    "ok": true,
+    "source": "wikipedia:New Brunswick, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/New_brunswick_from_the_air_in_February_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 266994,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "highland-park",
+    "ok": true,
+    "source": "wikipedia:Highland Park, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Hphs_hp_nj.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 177352,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "piscataway",
+    "ok": true,
+    "source": "wikipedia:Piscataway, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Community_Center%2C_Piscataway%2C_NJ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": 71468,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "old-bridge",
+    "ok": true,
+    "source": "wikipedia:Old Bridge Township, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cheesequake_sp_marsh.JPG/3840px-Cheesequake_sp_marsh.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 252992,
+    "dims": [
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "east-brunswick",
+    "ok": true,
+    "source": "wikipedia:East Brunswick, New Jersey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/2020-09-14_15_23_11_View_south_along_New_Jersey_State_Route_18_and_Middlesex_County_Route_527_at_the_exit_for_Naricon_Place_in_East_Brunswick_Township%2C_Middlesex_County%2C_New_Jersey.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": 100624,
+    "dims": [
+      1200,
+      800
+    ]
+  }
+]

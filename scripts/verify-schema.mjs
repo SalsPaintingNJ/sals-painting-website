@@ -30,6 +30,9 @@ const REQUIREMENTS = {
   "pricing.html": new Set(["Organization", "OfferCatalog", "Offer", "BreadcrumbList", "WebPage"]),
   "service-areas.html": new Set(["Organization", "ItemList", "Service", "BreadcrumbList", "FAQPage"]),
   "service-guarantee.html": new Set(["Organization", "WebPage", "BreadcrumbList"]),
+  "how-we-work.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage"]),
+  "faqs.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage"]),
+  "color-consultation.html": new Set(["Organization", "WebPage", "BreadcrumbList", "FAQPage"]),
 };
 
 const SERVICE_REQUIREMENTS = new Set([
@@ -63,6 +66,8 @@ const SERVICE_PAGES = new Set([
   "accent-walls.html",
   "deck-fence-staining.html",
   "basic-renovations.html",
+  "cabinet-painting.html",
+  "rental-property-painting.html",
 ]);
 
 function collectTypes(node, types, seen = new WeakSet()) {

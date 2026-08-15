@@ -21,17 +21,6 @@ export const S = {
   facebook: "https://www.facebook.com/SalsPaintingNJ",
 };
 
-export const SERVICE_OPTIONS = [
-  "Interior Painting",
-  "Exterior Painting",
-  "Drywall Repair & Prep",
-  "Trim, Doors & Ceilings",
-  "Accent Walls",
-  "Deck & Fence Staining",
-  "Basic Renovations",
-  "Not sure - need advice",
-];
-
 /** Gallery paths — 824×824 project photos (gallery grid only; soft if enlarged) */
 export const G = (n) => `Images/gallery/gallery-${String(n).padStart(2, "0")}.webp`;
 
@@ -104,8 +93,7 @@ export function head({ title, desc, keywords = "", canonical, ogImage, extraSche
 </head>`;
 }
 
-export function heroPanelsGallery(nums, { mobileBottom = true } = {}) {
-  const imgs = nums.map((n) => G(n));
+export function heroPanelsFrom(imgs, { mobileBottom = true } = {}) {
   const bottom = mobileBottom
     ? `        <div class="hero-panel hero-panel--bottom hero-panel--photo">
           <img class="hero-panel-img--desktop" src="${imgs[2]}" alt="" role="presentation" width="824" height="824" loading="lazy" decoding="async">
@@ -120,44 +108,64 @@ ${bottom}
       </div>`;
 }
 
-export function contactForm(selected = "", subject = "New quote request") {
-  const opts = SERVICE_OPTIONS.map(
-    (o) => `<option${o === selected ? " selected" : ""}>${esc(o)}</option>`,
-  ).join("\n                  ");
-  return `<form class="contact-form" action="${S.formspree}" method="POST" id="hero-contact-form">
+export function heroPanelsGallery(nums, opts) {
+  return heroPanelsFrom(nums.map((n) => G(n)), opts);
+}
+
+export const STOCK_HERO = {
+  interior: ["Images/stock/interior-01.webp", "Images/stock/interior-02.webp", "Images/stock/interior-03.webp", "Images/stock/interior-04.webp"],
+  exterior: ["Images/stock/exterior-01.webp", "Images/stock/exterior-02.webp", "Images/stock/exterior-03.webp", "Images/stock/exterior-04.webp"],
+  drywall: ["Images/stock/drywall-01.webp", "Images/stock/drywall-03.webp", "Images/stock/reno-03.webp", "Images/stock/interior-05.webp"],
+  trim: ["Images/stock/trim-01.webp", "Images/stock/trim-02.webp", "Images/stock/trim-04.webp", "Images/stock/trim-03.webp"],
+  accent: ["Images/stock/accent-01.webp", "Images/stock/accent-02.webp", "Images/stock/accent-03.webp", "Images/stock/accent-04.webp"],
+  deck: ["Images/stock/deck-01.webp", "Images/stock/deck-02.webp", "Images/stock/deck-03.webp", "Images/stock/exterior-04.webp"],
+  reno: ["Images/stock/reno-01.webp", "Images/stock/reno-02.webp", "Images/stock/reno-03.webp", "Images/stock/reno-04.webp"],
+};
+
+export function logoCoin({ sizeClass = "sp-logo-coin--header", alt = "Sal's Painting logo" } = {}) {
+  return `<span class="sp-logo-coin ${sizeClass}">
+          <span class="sp-logo-coin__scene">
+            <span class="sp-logo-coin__spinner">
+              <span class="sp-logo-coin__face sp-logo-coin__face--front">
+                <img src="Images/SalsLogo-175.webp" alt="${esc(alt)}" width="175" height="175" decoding="async">
+              </span>
+              <span class="sp-logo-coin__face sp-logo-coin__face--back" aria-hidden="true">
+                <img src="Images/SalsLogo-175.webp" alt="" width="175" height="175" decoding="async">
+              </span>
+            </span>
+          </span>
+        </span>`;
+}
+
+export function contactForm(_selected = "", subject = "New quote request", opts = {}) {
+  const formId = opts.formId || "hero-contact-form";
+  const p = opts.prefix || (formId === "hero-contact-form" ? "cf" : formId);
+  const pageField = opts.page
+    ? `\n              <input type="hidden" name="page" value="${esc(opts.page)}">`
+    : "";
+  return `<form class="contact-form" action="${S.formspree}" method="POST" id="${esc(formId)}">
               <div class="form-group">
-                <label for="cf-name">Your Name</label>
-                <input type="text" id="cf-name" name="name" placeholder="First and last name" required autocomplete="name">
+                <label for="${p}-name">Name</label>
+                <input type="text" id="${p}-name" name="name" placeholder="Your name" required autocomplete="name">
               </div>
               <div class="form-group">
-                <label for="cf-phone">Phone Number</label>
-                <input type="tel" id="cf-phone" name="phone" placeholder="(727) 000-0000" autocomplete="tel">
+                <label for="${p}-phone">Phone</label>
+                <input type="tel" id="${p}-phone" name="phone" placeholder="(727) 000-0000" required autocomplete="tel">
               </div>
               <div class="form-group">
-                <label for="cf-town">Town / City</label>
-                <input type="text" id="cf-town" name="town" placeholder="Carteret, Edison, Woodbridge..." autocomplete="address-level2">
-              </div>
-              <div class="form-group">
-                <label for="cf-service">Service Needed</label>
-                <select id="cf-service" name="service" required>
-                  <option value="" disabled${selected ? "" : " selected"}>Select a service...</option>
-                  ${opts}
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="cf-message">Tell us about the job</label>
-                <textarea id="cf-message" name="message" placeholder="Rooms, surfaces, timeline, condition..." rows="3"></textarea>
-              </div>
+                <label for="${p}-description">Description</label>
+                <textarea id="${p}-description" name="description" placeholder="What do you need done?" rows="4" required></textarea>
+              </div>${pageField}
               <input type="hidden" name="_subject" value="${esc(subject)}">
               <input type="hidden" name="_next" value="${S.url}/thank-you.html">
               <div class="honeypot-field" aria-hidden="true">
-                <label for="cf-gotcha">Leave blank</label>
-                <input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+                <label for="${p}-gotcha">Leave blank</label>
+                <input type="text" id="${p}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
               </div>
-              <button type="submit" class="btn btn-primary btn-full">Send My Request</button>
+              <button type="submit" class="btn btn-primary btn-full">Send</button>
               <p class="form-note">Or call directly: <a href="tel:${S.tel}">${S.phone}</a></p>
             </form>
-            <div class="form-success" id="form-success" aria-live="polite" hidden>
+            <div class="form-success" id="${esc(formId)}-success" aria-live="polite" hidden>
               <p class="form-success-msg">Thanks! Sal will be in touch shortly.</p>
             </div>`;
 }
@@ -244,7 +252,7 @@ export function processStrip(steps, title = "How Sal handles your project") {
 }
 
 export function contactParallax(eyebrow, h2, p = "") {
-  return `<section class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.30">
+  return `<section class="contact-section contact-section--parallax section-shell" data-parallax-overscan="0.14">
       <div class="container contact-inner" data-reveal>
         <p class="eyebrow">${eyebrow}</p>
         <h2>${h2}</h2>

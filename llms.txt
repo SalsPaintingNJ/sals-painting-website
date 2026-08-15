@@ -1,5 +1,5 @@
 # Sal's Painting & Basic Renovations
-> Residential painting contractor serving Carteret, NJ and Middlesex County. Interior painting, exterior painting, drywall repair, deck staining, trim and door painting, accent walls, and basic renovations. Available 7 days a week, 7AM–9PM. Free estimates.
+> Residential painting contractor serving Carteret, NJ and Middlesex County. Interior painting, exterior painting, drywall repair, deck staining, trim and door painting, accent walls, cabinet painting, rental turnovers, and basic renovations. Available 7 days a week, 7AM–9PM. Free estimates.
 
 ## Contact
 - Website: https://salspaintingrenovation.com/
@@ -7,7 +7,7 @@
 - Text: +1-727-644-7674
 - Email: sal@salspaintingrenovation.com
 - Address: 54 Charles St, Carteret, NJ 07008
-- Service Area: Middlesex County, NJ (roughly 25-mile radius from Carteret)
+- Service Area: Middlesex County and nearby Union County, NJ (roughly 25-mile radius from Carteret)
 - Hours: Monday–Sunday 7AM–9PM
 
 ## Business Details
@@ -27,6 +27,8 @@
 - Accent Wall Painting: https://salspaintingrenovation.com/accent-walls.html
 - Deck and Fence Staining: https://salspaintingrenovation.com/deck-fence-staining.html
 - Basic Renovations: https://salspaintingrenovation.com/basic-renovations.html
+- Cabinet Painting: https://salspaintingrenovation.com/cabinet-painting.html
+- Rental Property Painting: https://salspaintingrenovation.com/rental-property-painting.html
 
 ## Key Pages
 - Homepage: https://salspaintingrenovation.com/
@@ -35,6 +37,9 @@
 - Pricing Guide: https://salspaintingrenovation.com/pricing.html
 - Service Areas Hub: https://salspaintingrenovation.com/service-areas.html
 - Service Guarantee: https://salspaintingrenovation.com/service-guarantee.html
+- How We Work: https://salspaintingrenovation.com/how-we-work.html
+- Color Guidance: https://salspaintingrenovation.com/color-consultation.html
+- FAQs: https://salspaintingrenovation.com/faqs.html
 - Contact: https://salspaintingrenovation.com/contact.html
 
 ## Service Area Town Pages
@@ -47,3 +52,23 @@
 - Iselin: https://salspaintingrenovation.com/iselin-painter.html
 - Sayreville: https://salspaintingrenovation.com/sayreville-painter.html
 - South Amboy: https://salspaintingrenovation.com/south-amboy-painter.html
+- Avenel: https://salspaintingrenovation.com/avenel-painter.html
+- Port Reading: https://salspaintingrenovation.com/port-reading-painter.html
+- Sewaren: https://salspaintingrenovation.com/sewaren-painter.html
+- Fords: https://salspaintingrenovation.com/fords-painter.html
+- Keasbey: https://salspaintingrenovation.com/keasbey-painter.html
+- Colonia: https://salspaintingrenovation.com/colonia-painter.html
+- Clark: https://salspaintingrenovation.com/clark-painter.html
+- Elizabeth: https://salspaintingrenovation.com/elizabeth-painter.html
+- Metuchen: https://salspaintingrenovation.com/metuchen-painter.html
+- Roselle: https://salspaintingrenovation.com/roselle-painter.html
+- Cranford: https://salspaintingrenovation.com/cranford-painter.html
+- Roselle Park: https://salspaintingrenovation.com/roselle-park-painter.html
+- Union: https://salspaintingrenovation.com/union-painter.html
+- Kenilworth: https://salspaintingrenovation.com/kenilworth-painter.html
+- South Plainfield: https://salspaintingrenovation.com/south-plainfield-painter.html
+- New Brunswick: https://salspaintingrenovation.com/new-brunswick-painter.html
+- Highland Park: https://salspaintingrenovation.com/highland-park-painter.html
+- Piscataway: https://salspaintingrenovation.com/piscataway-painter.html
+- Old Bridge: https://salspaintingrenovation.com/old-bridge-painter.html
+- East Brunswick: https://salspaintingrenovation.com/east-brunswick-painter.html
