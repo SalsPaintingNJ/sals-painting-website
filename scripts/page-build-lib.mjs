@@ -21,6 +21,9 @@ export const S = {
   facebook: "https://www.facebook.com/SalsPaintingNJ",
   mapsCid: "7015300580465378053",
   hasMap: "https://www.google.com/maps?cid=7015300580465378053",
+  license: "13VH13024400",
+  licenseName: "New Jersey Home Improvement Contractor",
+  licenseShort: "NJ HIC",
 };
 
 /** Gallery paths — 824×824 project photos (gallery grid only; soft if enlarged) */

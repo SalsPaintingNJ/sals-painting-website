@@ -28,14 +28,14 @@ const B = "Sal's Painting";
 export const SEO = {
   home: {
     slug: "home",
-    title: `House Painter Carteret NJ | ${B}`,
+    title: `Licensed Painter Carteret NJ | ${B}`,
     description:
-      "Carteret house painter serving Middlesex County, NJ. Interior, exterior, drywall, decks & trim. Free estimates—owner on every job.",
+      "NJ licensed house painter in Carteret. Lic# 13VH13024400. Interior, exterior, drywall & trim. Free estimates from Sal.",
     h1: "House Painter in Carteret, NJ",
     heroLead:
-      "Residential house painting across Middlesex County. Interior, exterior, drywall repair, deck staining & renovations—free estimates from Sal.",
+      "NJ licensed home improvement contractor (13VH13024400) serving Middlesex County. Interior, exterior, drywall, decks & renovations—free estimates from Sal.",
     keywords:
-      "house painter carteret nj, painters near me middlesex county, interior painting carteret, exterior house painting nj, free painting estimate",
+      "licensed house painter carteret nj, nj home improvement contractor 13VH13024400, painters near me middlesex county, interior painting carteret, exterior house painting nj, free painting estimate",
   },
 
   services: {
@@ -194,9 +194,9 @@ export const SEO = {
       slug: "about",
       title: `About Sal | Carteret NJ House Painter`,
       description:
-        "Meet Sal—owner of Sal's Painting in Carteret, NJ. Residential painting across Middlesex County since 2015. Direct contact, free estimates.",
+        "Meet Sal—NJ licensed painter in Carteret (Lic# 13VH13024400). Residential painting across Middlesex County since 2015. Free estimates.",
       h1: "About Sal — Carteret's House Painter",
-      keywords: "sals painting carteret, about house painter nj, residential painter middlesex county, local painting contractor carteret",
+      keywords: "licensed painter carteret nj, sals painting 13VH13024400, about house painter nj, residential painter middlesex county, local painting contractor carteret",
     },
     contact: {
       slug: "contact",
@@ -250,9 +250,9 @@ export const SEO = {
       slug: "faqs",
       title: `Painting FAQs | ${B} NJ`,
       description:
-        "FAQs on house painting in Middlesex County, NJ. Interior, exterior, cost, prep & scheduling. Answers from Sal in Carteret.",
+        "FAQs on house painting in Middlesex County, NJ. Licensing (13VH13024400), cost, prep & scheduling. Answers from Sal.",
       h1: "House Painting FAQs — Middlesex County, NJ",
-      keywords: "house painting faq nj, painting questions middlesex county, interior painting faq, exterior painting cost questions, carteret painter faq",
+      keywords: "licensed painter carteret nj, house painting faq nj, painting questions middlesex county, interior painting faq, carteret painter faq",
     },
     "color-consultation": {
       slug: "color-consultation",

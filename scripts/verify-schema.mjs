@@ -27,6 +27,7 @@ const REQUIREMENTS = {
     "FAQPage",
     "ImageObject",
     "ReserveAction",
+    "EducationalOccupationalCredential",
   ]),
   "about.html": new Set(["Organization", "Person", "AboutPage", "BreadcrumbList", "WebPage"]),
   "contact.html": new Set(["Organization", "ContactPage", "ContactPoint", "BreadcrumbList", "FAQPage"]),
@@ -129,6 +130,10 @@ function verifyRobotsAndSitemap() {
   }
   if (!existsSync(join(ROOT, "ai.txt"))) issues.push("missing ai.txt");
   if (!existsSync(join(ROOT, "llms.txt"))) issues.push("missing llms.txt");
+  for (const file of ["index.html", "ai.txt", "llms.txt", "footer.html"]) {
+    const text = readFileSync(join(ROOT, file), "utf8");
+    if (!text.includes(S.license)) issues.push(`${file} missing NJ license ${S.license}`);
+  }
 
   const xml = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
   if (!xml.includes("lastmod")) issues.push("sitemap.xml missing lastmod");

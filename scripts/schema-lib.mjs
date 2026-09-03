@@ -17,6 +17,7 @@ export const IDS = {
   website: `${BASE}/#website`,
   logo: `${BASE}/#logo`,
   pricingCatalog: `${BASE}/pricing.html#offer-catalog`,
+  license: `${BASE}/#nj-hic-license`,
 };
 
 const SAME_AS = [S.facebook, S.googleProfile, S.hasMap];
@@ -91,6 +92,35 @@ function logoEntity() {
   };
 }
 
+function licenseCredential() {
+  return {
+    "@type": "EducationalOccupationalCredential",
+    "@id": IDS.license,
+    credentialCategory: "license",
+    name: "New Jersey Home Improvement Contractor Registration",
+    alternateName: "NJ HIC",
+    identifier: S.license,
+    recognizedBy: {
+      "@type": "GovernmentOrganization",
+      name: "New Jersey Division of Consumer Affairs",
+      url: "https://www.njconsumeraffairs.gov/",
+    },
+    validIn: {
+      "@type": "AdministrativeArea",
+      name: "New Jersey",
+    },
+  };
+}
+
+function licenseIdentifier() {
+  return {
+    "@type": "PropertyValue",
+    name: "NJ Home Improvement Contractor Registration",
+    value: S.license,
+    propertyID: "NJ-HIC",
+  };
+}
+
 function organizationEntity() {
   return {
     "@type": "Organization",
@@ -103,6 +133,8 @@ function organizationEntity() {
     image: HERO_URL,
     email: S.email,
     telephone: "+1-727-644-7674",
+    identifier: licenseIdentifier(),
+    hasCredential: { "@id": IDS.license },
     address: {
       "@type": "PostalAddress",
       streetAddress: "54 Charles St",
@@ -144,11 +176,13 @@ function businessEntity({ includeReviews = false } = {}) {
     email: S.email,
     image: [HERO_URL, LOGO_URL],
     logo: { "@id": IDS.logo },
-    description: "Residential house painter in Carteret, NJ serving Middlesex County.",
+    description: `NJ licensed home improvement contractor and residential house painter in Carteret, serving Middlesex County. Registration ${S.license}.`,
     priceRange: "$$",
     currenciesAccepted: "USD",
     foundingDate: "2015",
-    slogan: "Residential painting in Carteret and Middlesex County, NJ",
+    slogan: "NJ licensed residential painting in Carteret and Middlesex County",
+    identifier: licenseIdentifier(),
+    hasCredential: { "@id": IDS.license },
     hasMap: S.hasMap,
     hasOfferCatalog: { "@id": IDS.pricingCatalog },
     parentOrganization: { "@id": IDS.org },
@@ -373,7 +407,14 @@ function offerItem(name, description, low, high) {
 }
 
 function baseGraph({ includeReviews = false } = {}) {
-  return [logoEntity(), organizationEntity(), founderEntity(), businessEntity({ includeReviews }), websiteEntity()];
+  return [
+    logoEntity(),
+    organizationEntity(),
+    founderEntity(),
+    businessEntity({ includeReviews }),
+    websiteEntity(),
+    licenseCredential(),
+  ];
 }
 
 function graphPayload(nodes) {
@@ -401,6 +442,10 @@ export function homePageSchema({ title, description }) {
     ["What areas do you serve?", `Carteret and nearby Middlesex and Union County towns including Woodbridge, Edison, Elizabeth, New Brunswick, and the communities listed on the service areas page.`],
     ["Do you handle drywall repair before painting?", "Yes. Patching, sanding, and priming are included when walls need prep."],
     ["Are evenings and weekends available?", "Yes — 7 days a week, 7 AM to 9 PM."],
+    [
+      "Are you licensed?",
+      `Yes. Sal's Painting is a New Jersey licensed Home Improvement Contractor, registration ${S.license}.`,
+    ],
   ];
   return [
     ...baseGraph({ includeReviews: true }),

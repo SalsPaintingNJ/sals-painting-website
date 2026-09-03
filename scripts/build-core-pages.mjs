@@ -3,7 +3,7 @@ import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { SEO, validateAllSeo } from "./seo-meta.mjs";
 import { homePageSchema, schemaScript } from "./schema-lib.mjs";
-import { contactForm } from "./page-build-lib.mjs";
+import { contactForm, S } from "./page-build-lib.mjs";
 
 validateAllSeo();
 const HSEO = SEO.home;
@@ -19,24 +19,6 @@ const REVIEW_SEED = JSON.stringify({
   reviewCount: REVIEW_COUNT,
   reviews: Array.isArray(REVIEWS.reviews) ? REVIEWS.reviews.slice(0, 6) : [],
 }).replace(/</g, "\\u003c");
-const S = {
-  url: "https://salspaintingrenovation.com",
-  name: "Sal's Painting & Basic Renovations",
-  short: "Sal's Painting",
-  phone: "(727) 644-7674",
-  tel: "7276447674",
-  email: "sal@salspaintingrenovation.com",
-  city: "Carteret",
-  county: "Middlesex County",
-  formspree: "https://formspree.io/f/xnnggyzp",
-  ga: "G-WHCK03JK3N",
-  clarity: "xlkchlpu7e",
-  mapEmbed:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3029.996521205878!2d-74.2174052!3d40.58583219999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24be16dffced7%3A0x615b5ab5933b0305!2sSal&#39;s%20Painting%20%26%20basic%20renovations!5e0!3m2!1sen!2sus!4v1778553489814!5m2!1sen!2sus",
-  googleProfile: "https://share.google/WfeqOL0v1ni1DC3Mh",
-  facebook: "https://www.facebook.com/SalsPaintingNJ",
-};
-
 const H = "Images/hero";
 const GP = "Images/gallery/parallax";
 const G = (n) => `Images/gallery/gallery-${String(n).padStart(2, "0")}.webp`;
@@ -103,12 +85,16 @@ writeFileSync(
         <aside class="hero-card hero-enter hero-enter--from-left hero-enter--d0" aria-label="Get a free quote">
           <p class="card-eyebrow">Get a free quote</p>
           <p class="card-name">Talk to Sal Today</p>
-          <p class="card-note">Fill out the form and Sal will get back to you about your project.</p>
+          <p class="card-note">NJ licensed contractor · Lic# ${S.license}. Fill out the form and Sal will get back to you.</p>
           ${contactForm("", `Website form - ${S.name}`, { page: "index.html" })}
         </aside>
         <div class="hero-copy">
           <p class="eyebrow hero-enter hero-enter--from-left hero-enter--d1">Interior · Exterior · Drywall · Trim · Decks · Renovations</p>
           <h1 class="hero-enter hero-enter--from-right hero-enter--d1">${HSEO.h1}</h1>
+          <p class="hero-license hero-enter hero-enter--from-left hero-enter--d14">
+            <span class="hero-license-kicker">${S.licenseName}</span>
+            <strong>Lic# ${S.license}</strong>
+          </p>
           <p class="hero-sub hero-enter hero-enter--from-right hero-enter--d14">${HSEO.heroLead}</p>
           <div class="hero-actions">
             <a class="btn btn-primary hero-enter hero-enter--from-left hero-enter--d17" href="tel:${S.tel}">Call Sal Now</a>
@@ -117,7 +103,7 @@ writeFileSync(
           <div class="trust-row">
             <div class="trust-item hero-enter hero-enter--from-left hero-enter--d17"><strong>${REVIEW_RATING}</strong><span>Google rating</span></div>
             <div class="trust-divider" aria-hidden="true"></div>
-            <div class="trust-item hero-enter hero-enter--from-right hero-enter--d17"><strong>Direct</strong><span>Owner contact</span></div>
+            <div class="trust-item trust-item--license hero-enter hero-enter--from-right hero-enter--d17"><strong>Licensed</strong><span>NJ ${S.license}</span></div>
             <div class="trust-divider" aria-hidden="true"></div>
             <div class="trust-item hero-enter hero-enter--from-right hero-enter--d17"><strong>7 Days</strong><span>7 AM – 9 PM</span></div>
           </div>
@@ -135,10 +121,10 @@ writeFileSync(
 
     <section class="trust-strip" aria-label="Trust highlights">
       <div class="container trust-strip-grid">
-        <div class="strip-slide stagger-1"><span>Service area</span><strong>Middlesex County</strong></div>
-        <div class="strip-slide stagger-2"><span>Contact</span><strong>Direct Line</strong></div>
+        <div class="strip-slide stagger-1"><span>NJ Licensed</span><strong>${S.license}</strong></div>
+        <div class="strip-slide stagger-2"><span>Service area</span><strong>Middlesex County</strong></div>
         <div class="strip-slide stagger-3"><span>Estimates</span><strong>Free Quotes</strong></div>
-        <div class="strip-slide stagger-4"><span>Services</span><strong>7 Services</strong></div>
+        <div class="strip-slide stagger-4"><span>Contact</span><strong>Direct Line</strong></div>
       </div>
     </section>
 
@@ -253,11 +239,12 @@ writeFileSync(
           <p class="eyebrow reveal-left">Why choose us</p>
           <h2 class="reveal-left stagger-1">Straight quotes.<br>Quality prep.<br>No runaround.</h2>
           <p class="reveal stagger-2">Sal runs Sal's Painting as a direct-contact operation. When you call, you're talking to the person doing the work — not a call center or sales handoff.</p>
-          <p class="reveal stagger-3">Residential painting and light renovation across Middlesex County since 2015 — built on clean finishes one room at a time.</p>
+          <p class="reveal stagger-3">Residential painting and light renovation across Middlesex County since 2015 — NJ licensed home improvement contractor, Lic# ${S.license}.</p>
         </div>
         <div class="about-card reveal-right stagger-2">
           <h3>What to expect</h3>
           <ul class="about-list">
+            <li>NJ licensed — Lic# ${S.license}</li>
             <li>Direct line to Sal — no phone trees</li>
             <li>Honest scope — prep included when needed</li>
             <li>Protected floors and furniture</li>
@@ -338,6 +325,7 @@ writeFileSync(
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a4">Are evenings and weekends available?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a4" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes — 7 days a week, 7 AM to 9 PM. Sal works around occupied homes and busy schedules.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a5">How much does house painting cost in Middlesex County?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a5" aria-hidden="true" inert><div class="faq-answer-inner"><p>Single rooms often start around $350–$800; whole homes and exteriors vary by prep and size. See the <a href="pricing.html">pricing guide</a> for ballparks — Sal quotes your exact scope free after walkthrough or photos.</p></div></div></div>
           <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a6">Does Sal paint decks and fences?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a6" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes — <a href="deck-fence-staining.html">deck and fence staining</a> spring through early fall when wood is dry. Wash, prep, and coat rated for NJ weather.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-a7">Are you licensed?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a7" aria-hidden="true" inert><div class="faq-answer-inner"><p>Yes. Sal's Painting is a New Jersey licensed Home Improvement Contractor, registration ${S.license}. Ask on the call if you need a certificate of insurance for a property manager.</p></div></div></div>
         </div>
       </div>
     </section>

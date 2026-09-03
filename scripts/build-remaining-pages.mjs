@@ -71,7 +71,7 @@ writeFileSync(
       <div class="container">
         <p class="breadcrumb-trail"><a href="/">Home</a> &rsaquo; About</p>
         <h1>${P.about.h1}</h1>
-        <p>Owner-operated painting and light renovation across ${S.county}. One call, one contact, from estimate to final walkthrough.</p>
+        <p>Owner-operated painting and light renovation across ${S.county}. NJ licensed home improvement contractor, Lic# ${S.license} — one call, one contact, from estimate to final walkthrough.</p>
       </div>
     </section>
     <section class="section-shell">
@@ -79,7 +79,7 @@ writeFileSync(
         <div class="sp-content" data-reveal>
           <h2>Who you're hiring</h2>
           <p>Sal's Painting &amp; Basic Renovations is Sal — the person who answers ${S.phone}, walks your rooms, and paints your project. No franchise dispatch, no sales team handing off to a different crew mid-job.</p>
-          <p>Based at 54 Charles St in ${S.city} since 2015, Sal built the business on residential work across Middlesex County: interiors that need real prep, exteriors that face NJ weather, and the drywall repair that has to happen before color goes up.</p>
+          <p>Sal is a New Jersey licensed Home Improvement Contractor (registration ${S.license}). Based at 54 Charles St in ${S.city} since 2015, he built the business on residential work across Middlesex County: interiors that need real prep, exteriors that face NJ weather, and the drywall repair that has to happen before color goes up.</p>
           ${splitMediaBlock("Images/SalBrochure-cutout.webp", "Sal's Painting — Carteret NJ painter", "Local owner, local reputation", `<p>Sal's reputation is built on repeat referrals in Carteret, Woodbridge, Edison, and nearby towns — homeowners who want the same person from quote to cleanup.</p><p>See <a href="${S.googleProfile}" target="_blank" rel="noopener noreferrer">Google reviews</a> and follow project photos on <a href="${S.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>.</p>`, { w: 400, h: 520, portrait: true })}
           <h2>What Sal focuses on</h2>
           <ul class="about-list">
@@ -89,7 +89,7 @@ writeFileSync(
             <li>Deck and fence staining for outdoor wood</li>
             <li>Basic renovation finish work paired with painting</li>
           </ul>
-          <div class="city-local-note"><strong>5.0 on Google:</strong> Fourteen public reviews from local homeowners — consistently mentioning professionalism, fair pricing, and clean results.</div>
+          <div class="city-local-note"><strong>NJ licensed:</strong> Home Improvement Contractor registration ${S.license}. <strong>5.0 on Google:</strong> Fourteen public reviews from local homeowners — consistently mentioning professionalism, fair pricing, and clean results.</div>
           <h2>How Sal works</h2>
           <p>Free estimates. Straight scope. Protected floors and furniture. Walkthrough before payment. Available seven days a week, 7 AM to 9 PM — because homeowners in ${S.county} are busy too.</p>
           ${processStrip(["<strong>Call or form</strong> — Share town, rooms, and timeline.", "<strong>Walkthrough</strong> — Prep and scope defined before price.", "<strong>Finish walk</strong> — Same contact if anything needs attention."], "The Sal's Painting process")}
@@ -164,6 +164,7 @@ writeFileSync(
           <div class="contact-direct-cards" data-reveal>
             <a class="contact-direct-card" href="tel:${S.tel}"><strong>Call or Text</strong><span>${S.phone}</span></a>
             <a class="contact-direct-card" href="mailto:${S.email}"><strong>Email</strong><span>${S.email}</span></a>
+            <div class="contact-direct-card contact-direct-card--static"><strong>NJ License</strong><span>Lic# ${S.license}</span></div>
             <div class="contact-direct-card contact-direct-card--static"><strong>Hours</strong><span>7 days · 7 AM – 9 PM</span></div>
             <div class="contact-direct-card contact-direct-card--static"><strong>Address</strong><span>54 Charles St, ${S.city}, NJ 07008</span></div>
           </div>
@@ -614,7 +615,7 @@ const SITE_FAQS = [
   ["Are estimates free?", "Yes — walkthroughs and photo quotes for smaller scopes. No obligation."],
   ["Do you paint interiors and exteriors?", "Yes. Interior, exterior, drywall prep, trim, decks, cabinets, and rental turns."],
   ["How much does a room cost?", "Single rooms often start around $350–$800 depending on size, height, and prep. See the pricing page for ballparks."],
-  ["Are you licensed and insured?", "Sal operates as a residential painting contractor from Carteret. Ask on the call if you need a certificate for a property manager."],
+  ["Are you licensed and insured?", `Yes. Sal's Painting is a New Jersey licensed Home Improvement Contractor, registration ${S.license}. Ask on the call if you need a certificate of insurance for a property manager.`],
   ["When can you start?", "Estimates often within a few days. Job start depends on scope and season — exteriors follow weather."],
   ["Do you move furniture?", "Yes. Furniture is shifted and covered; floors are protected."],
   ["What payment methods do you take?", "Confirm on the quote. Final walkthrough happens before last payment."],
@@ -717,7 +718,7 @@ console.log(`Wrote remaining pages + sitemap (${sitemapCount} URLs)`);
 writeFileSync(
   join(ROOT, "llms.txt"),
   `# Sal's Painting & Basic Renovations
-> Residential painting contractor serving Carteret, NJ and Middlesex County. Interior painting, exterior painting, drywall repair, deck staining, trim and door painting, accent walls, cabinet painting, rental turnovers, and basic renovations. Available 7 days a week, 7AM–9PM. Free estimates.
+> NJ licensed home improvement contractor (registration ${S.license}) serving Carteret, NJ and Middlesex County. Interior painting, exterior painting, drywall repair, deck staining, trim and door painting, accent walls, cabinet painting, rental turnovers, and basic renovations. Available 7 days a week, 7AM–9PM. Free estimates.
 
 ## Contact
 - Website: https://salspaintingrenovation.com/
@@ -731,6 +732,8 @@ writeFileSync(
 ## Business Details
 - Legal Name: Sal's Painting & Basic Renovations
 - State: New Jersey
+- License: New Jersey Home Improvement Contractor registration ${S.license}
+- License type: Home improvement contractor (painting and related residential finish work — not a plumbing or electrical license)
 - Specialization: Residential painting contractor
 - Google Rating: ${Number(REVIEWS.ratingValue || 5).toFixed(1)} stars (${Number(REVIEWS.reviewCount || 0)} reviews)
 - Founded: 2015
@@ -770,6 +773,28 @@ ${CITIES.map(([slug, name]) => `- ${name}: https://salspaintingrenovation.com/${
 
 console.log("Wrote llms.txt");
 
+writeFileSync(
+  join(ROOT, "ai.txt"),
+  `# Sal's Painting & Basic Renovations — AI discovery file
+# https://salspaintingrenovation.com/
+
+Primary structured site summary for LLM crawlers:
+https://salspaintingrenovation.com/llms.txt
+
+Additional discovery:
+https://salspaintingrenovation.com/sitemap.xml
+https://salspaintingrenovation.com/robots.txt
+
+Business: Sal's Painting & Basic Renovations
+Location: Carteret, Middlesex County, New Jersey
+License: New Jersey Home Improvement Contractor ${S.license}
+License type: Home improvement contractor (painting and related residential finish work)
+Phone: (727) 644-7674
+Website: https://salspaintingrenovation.com/
+`,
+);
+console.log("Wrote ai.txt");
+
 const cityNavLinks = CITIES.map(([slug, name]) => `          <a href="${slug}.html" role="menuitem">${name}</a>`).join("\n");
 const cityMobileLinks = CITIES.map(([slug, name]) => `      <a href="${slug}.html">${name}</a>`).join("\n");
 const cityFooterLinks = CITIES.map(([slug, name]) => `        <a href="${slug}.html">${name}</a>`).join("\n");
@@ -787,7 +812,7 @@ writeFileSync(
       ${logoCoin({ sizeClass: "sp-logo-coin--header", alt: "Sal's Painting logo" })}
       <span class="brand-lockup">
         <span class="brand-name">Sal's Painting</span>
-        <span class="brand-tagline">Carteret, NJ House Painter</span>
+        <span class="brand-tagline">Licensed · Carteret, NJ</span>
       </span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
@@ -910,6 +935,7 @@ writeFileSync(
           </p>
           <p><a href="mailto:sal@salspaintingrenovation.com">sal@salspaintingrenovation.com</a></p>
           <p class="footer-base">54 Charles St, Carteret, NJ 07008</p>
+          <p class="footer-license">NJ Home Improvement Contractor Lic# ${S.license}</p>
         </div>
       </div>
       <div class="footer-social">
