@@ -327,10 +327,49 @@ function initSiteChrome() {
   initSiteNav();
 }
 
+const SPAM_PATTERNS = [
+  /\bquantity takeoffs?\b/i,
+  /\bmaterial takeoffs?\b/i,
+  /\bcsi divisions?\b/i,
+  /\bboq preparation\b/i,
+  /\bcad drafting\b/i,
+  /\bcost estimation\b/i,
+  /\bdetailed estimates for new construction\b/i,
+  /\bconstruction estimating\b/i,
+  /\bin-house estimator\b/i,
+  /\bbacking of (businesses|paintings|painting companies|contractors)\b/i,
+  /\bback contractors\b/i,
+  /\bprivate group that is opening up\b/i,
+  /\bbellamy capital\b/i,
+  /\bnew york savings\b/i,
+  /\bce-?estimating\b/i,
+  /\bconcept estimating\b/i,
+  /\bserve easy llc\b/i,
+  /\bslotflow\b/i,
+  /\bneoninnovationlab\b/i,
+  /\brecommended by chatgpt\b/i,
+  /newly purchased house[\s\S]*📞/i,
+  /\b5-15 more jobs from homeowners\b/i,
+  /\blot of synergy\b/i,
+];
+
+function isLikelyFormSpam(form, loadedAt) {
+  const gotcha = form.querySelector("[name='_gotcha']");
+  if (gotcha && String(gotcha.value || "").trim().length > 0) return true;
+  if (Date.now() - loadedAt < 1800) return true;
+  const parts = [];
+  form.querySelectorAll("input[type='text'], input[type='email'], textarea").forEach((el) => {
+    if (el.name !== "_gotcha") parts.push(String(el.value || ""));
+  });
+  const blob = parts.join(" ");
+  return SPAM_PATTERNS.some((rx) => rx.test(blob));
+}
+
 function initFormHandlers() {
   document.querySelectorAll("form.contact-form").forEach((form) => {
     if (form.dataset.bound === "1") return;
     form.dataset.bound = "1";
+    const loadedAt = Date.now();
 
     const success =
       document.getElementById(`${form.id}-success`) ||
@@ -342,6 +381,18 @@ function initFormHandlers() {
 
       const submitBtn = form.querySelector("[type='submit']");
       const originalText = submitBtn.textContent;
+
+      if (isLikelyFormSpam(form, loadedAt)) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sent! ✓";
+        setTimeout(() => {
+          form.hidden = true;
+          if (success) success.hidden = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }, 500);
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
